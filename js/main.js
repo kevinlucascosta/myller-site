@@ -331,7 +331,7 @@ function openModal(id, opts) {
       <p class="qv__desc">${esc(p.description || '')}</p>
       <fieldset>
         <legend>Tamanho</legend>
-        <div class="sizes" role="radiogroup" aria-label="Tamanho">
+        <div class="sizes">
           ${p.sizes.map(s => `<label class="size"><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('')}
         </div>
       </fieldset>
@@ -541,7 +541,7 @@ function observeReveals(root) {
 
 /* Links de WhatsApp com a mensagem padrão (codificada) */
 $$('a[data-wa]').forEach(a => {
-  if (!a.href.includes('text=') ) a.href = waLink(CONFIG.defaultMsg);
+  a.href = waLink(a.dataset.waMessage || CONFIG.defaultMsg);
 });
 $$('a[data-wa-policy]').forEach(a => { a.href = waLink(CONFIG.policyMsg); });
 
