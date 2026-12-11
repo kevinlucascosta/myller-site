@@ -48,6 +48,7 @@ assert.match(await readFile('css/tokens.css', 'utf8'), /--on-brand:\s*#FFFFFF/, 
 assert.match(animations, /prefers-reduced-motion/, 'animações devem ter fallback');
 assert.equal((html.match(/"@type":"Product"/g) ?? []).length, 6, 'Schema deve listar seis produtos');
 assert.doesNotMatch(html, /wa\.me\//, 'URLs do WhatsApp devem ficar centralizadas no JavaScript');
+assert.doesNotMatch(html, /href="#"/, 'HTML não deve conter links temporários sem destino');
 assert.doesNotMatch(main, /role="radiogroup"/, 'fieldset de tamanhos não deve duplicar a semântica de radio');
 
 const audit = spawnSync(process.execPath, ['scripts/audit-source.mjs', 'index.html'], { encoding: 'utf8' });

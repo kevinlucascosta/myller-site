@@ -331,7 +331,7 @@ function openModal(id, opts) {
       </div>
       <div class="qv__actions">
         <button type="button" class="btn btn--primary" data-qv="add">Adicionar à sacola</button>
-        <a class="btn btn--ghost" id="qvWa" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>Comprar pelo WhatsApp</a>
+        <a class="btn btn--ghost" id="qvWa" href="#contato" target="_blank" rel="noopener noreferrer"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>Comprar pelo WhatsApp</a>
       </div>
     </div>`;
   updateModalLinks();
