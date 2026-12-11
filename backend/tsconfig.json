@@ -15,6 +15,7 @@
     "resolveJsonModule": true,
     "sourceMap": true,
     "types": ["node"],
+    "typeRoots": ["./node_modules/@types"],
     "noEmit": true
   },
   "include": ["src/**/*.ts", "api/**/*.ts", "prisma/**/*.ts", "tests/**/*.ts"],
