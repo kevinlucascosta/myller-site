@@ -1,0 +1,27 @@
+# Dependências e artefatos locais
+node_modules/
+dist/
+build/
+.cache/
+.coverage/
+
+# Relatórios gerados localmente
+coverage/
+reports/
+shots/
+playwright-report/
+
+# Configurações e segredos locais
+.env
+.env.*
+!.env.example
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+
+# Dados locais de desenvolvimento
+*.local.json
+*.local.csv
