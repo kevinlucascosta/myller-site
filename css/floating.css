@@ -85,7 +85,8 @@
   transform: scale(0.96);
 }
 @media (min-width: 700px) {
-  .float-btn {
+  .float-btn,
+  .to-top {
     width: 52px;
     height: 52px;
   }
@@ -96,12 +97,11 @@
 }
 
 .to-top {
-  position: fixed;
-  left: 20px;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  z-index: 90;
-  width: 48px;
-  height: 48px;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--blue);
   color: var(--on-brand);
