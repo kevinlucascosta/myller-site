@@ -6,7 +6,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ['js/**/*.js', 'js/**/*.mjs', 'scripts/**/*.js', 'scripts/**/*.mjs'],
+    files: ['js/**/*.js', 'js/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -17,6 +17,27 @@ export default [
         IntersectionObserver: 'readonly',
         requestAnimationFrame: 'readonly',
         matchMedia: 'readonly',
+        clearInterval: 'readonly',
+        clearTimeout: 'readonly',
+        fetch: 'readonly',
+        history: 'readonly',
+        setInterval: 'readonly',
+        setTimeout: 'readonly',
+      },
+    },
+    rules: {
+      'no-console': 'off',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    files: ['scripts/**/*.js', 'scripts/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
       },
     },
     rules: {

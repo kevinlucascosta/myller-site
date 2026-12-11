@@ -71,5 +71,8 @@ As configurações mínimas de Prettier, ESLint flat config e Stylelint já est�
 O teste estrutural sem dependências externas pode ser executado com:
 
 ```powershell
-node tests/quality.mjs
+npm install
+npm test
+npm run format:check
+npm run lint
 ```

@@ -5,7 +5,7 @@ export const store = {
     try {
       const value = localStorage.getItem(key);
       return value ? JSON.parse(value) : fallback;
-    } catch (error) {
+    } catch {
       return key in memory ? memory[key] : fallback;
     }
   },
@@ -14,7 +14,7 @@ export const store = {
     try {
       localStorage.setItem(key, JSON.stringify(value));
       return true;
-    } catch (error) {
+    } catch {
       return false;
     }
   },

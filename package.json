@@ -1,0 +1,19 @@
+{
+  "name": "myller-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/quality.mjs",
+    "format:check": "prettier --check index.html css js README.md CHANGELOG.md ANALISE.md REFACTOR_PLAN.md CONTENT_INPUTS.md QA_CHECKLIST.md tests scripts",
+    "lint:js": "eslint js scripts",
+    "lint:css": "stylelint \"css/**/*.css\"",
+    "lint": "npm run lint:js && npm run lint:css"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "eslint": "^9.35.0",
+    "prettier": "^3.6.2",
+    "stylelint": "^16.24.0",
+    "stylelint-config-standard": "^38.0.0"
+  }
+}

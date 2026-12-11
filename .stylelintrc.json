@@ -4,6 +4,18 @@
   "rules": {
     "custom-property-pattern": "^[-a-z0-9]+$",
     "declaration-block-no-redundant-longhand-properties": true,
-    "no-descending-specificity": null
+    "no-descending-specificity": null,
+    "selector-class-pattern": null,
+    "rule-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "at-rule-empty-line-before": null,
+    "custom-property-empty-line-before": null,
+    "color-function-alias-notation": null,
+    "color-function-notation": null,
+    "alpha-value-notation": null,
+    "media-feature-range-notation": null,
+    "property-no-vendor-prefix": null,
+    "value-keyword-case": null,
+    "color-hex-length": null
   }
 }

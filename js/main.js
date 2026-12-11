@@ -223,7 +223,9 @@ import { waLink } from './modules/whatsapp.js';
     });
     try {
       history.replaceState(null, '', href);
-    } catch (err) {}
+    } catch {
+      // History replacement is optional in restricted browsing contexts.
+    }
   });
 
   $('#burger').addEventListener('click', () => openLayer($('#menuLayer')));
@@ -641,7 +643,7 @@ import { waLink } from './modules/whatsapp.js';
           show('Abrimos o WhatsApp para confirmar seu cadastro.', 'success');
         }
         form.reset();
-      } catch (err) {
+      } catch {
         show(
           'Não foi possível concluir agora. Tente novamente ou fale conosco pelo WhatsApp.',
           'error',
