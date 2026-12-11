@@ -1,14 +1,31 @@
 /* MYLLER theme overrides: semantic surfaces over the original visual language. */
+:root {
+  /* Única cor escura de detalhe: azul-preto que harmoniza com o azul MYLLER. */
+  --night: #111820;
+  --ink: var(--night);
+}
+
+:root:not([data-theme='dark']) .section-title::after,
+:root:not([data-theme='dark']) .icon-btn,
+:root:not([data-theme='dark']) .btn--light,
+:root:not([data-theme='dark']) .price__tag {
+  color: var(--night);
+}
+
+:root:not([data-theme='dark']) .section-title::after {
+  background: var(--night);
+}
+
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --white: #101820;
+  --white: var(--night);
   --off: #17222d;
   --blue-50: #1d3448;
   --blue-200: #426b8b;
   --gray: #202b35;
   --ink: #f2f6f8;
   --muted: #b4c0ca;
-  --surface: #101820;
+  --surface: var(--night);
   --surface-raised: #1a2732;
   --surface-soft: #203344;
   --text: #f2f6f8;

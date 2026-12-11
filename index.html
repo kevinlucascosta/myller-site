@@ -964,6 +964,7 @@ function toast(msg) {
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
 const layerStack = [];
 let lockCount = 0;
+let pendingFocusTimer = null;
 
 function lockScroll() {
   if (lockCount++ === 0) {
@@ -988,10 +989,16 @@ function openLayer(layer, focusSel) {
   lockScroll();
   syncExpanded();
   const target = (focusSel && $(focusSel, layer)) || $('[data-close]:not(.layer__scrim)', layer) || $(FOCUSABLE, layer);
-  setTimeout(() => target && target.focus({ preventScroll:true }), 50);
+  clearTimeout(pendingFocusTimer);
+  pendingFocusTimer = setTimeout(() => {
+    pendingFocusTimer = null;
+    if (layer.classList.contains('is-open') && target) target.focus({ preventScroll:true });
+  }, 50);
 }
 function closeLayer(layer) {
   if (!layer.classList.contains('is-open')) return;
+  clearTimeout(pendingFocusTimer);
+  pendingFocusTimer = null;
   layer.classList.remove('is-open');
   layer.setAttribute('aria-hidden', 'true');
   const i = layerStack.indexOf(layer);
@@ -1114,7 +1121,7 @@ function cardHTML(p, i, variant) {
         <h3 class="card__name"><button type="button" class="card__open" data-open="${esc(p.id)}">${esc(p.name)}</button></h3>
         <p class="card__desc">${esc(p.description || '')}</p>
         ${priceHTML(p)}
-        <button type="button" class="btn btn--primary btn--sm card__add" data-quick="${esc(p.id)}">Adicionar à sacola</button>
+        <button type="button" class="btn btn--primary btn--sm card__add" data-quick="${esc(p.id)}">Escolher tamanho</button>
       </div>
     </article></div>`;
 }
@@ -1211,6 +1218,7 @@ function updateModalLinks() {
 function qvMessage(msg, isError) {
   const w = $('#qvWarn');
   w.textContent = msg; w.hidden = false;
+  w.setAttribute('role', isError ? 'alert' : 'status');
   w.classList.toggle('is-error', !!isError);
   if (isError) {
     [w, $('.sizes', qvContent)].forEach(el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); });
@@ -1233,7 +1241,7 @@ function openModal(id, opts) {
           ${p.sizes.map(s => `<label class="size"><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('')}
         </div>
       </fieldset>
-      <p class="qv__warn" id="qvWarn" role="alert" hidden></p>
+      <p class="qv__warn" id="qvWarn" role="status" hidden></p>
       <div class="qv__row"><span id="qvQtyLabel">Quantidade</span>
         <div class="qty" role="group" aria-labelledby="qvQtyLabel">
           <button type="button" data-qv="minus" aria-label="Diminuir quantidade">−</button>
@@ -1463,6 +1471,7 @@ initCarousel();
 initScrollspy();
 observeReveals(document);
 onScroll();
+window.__myllerReady = true;
 })();
 </script>
 <script type="module" src="js/modules/theme.js"></script>

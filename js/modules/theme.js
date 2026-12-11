@@ -26,7 +26,7 @@ function systemTheme() {
 function applyTheme(theme, explicit = false) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  if (metaTheme) metaTheme.content = theme === 'dark' ? '#101820' : '#275A85';
+  if (metaTheme) metaTheme.content = theme === 'dark' ? '#111820' : '#275A85';
   const toggle = document.querySelector('#themeToggle');
   if (!toggle) return;
   const next = theme === 'dark' ? 'claro' : 'escuro';

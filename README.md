@@ -18,6 +18,10 @@ npx serve .
 
 Depois, abra a URL local informada pelo servidor. A versão refatorada manterá uma opção equivalente sem exigir framework.
 
+## Paleta
+
+O azul de marca `#275A85` permanece preservado. Para detalhes escuros foi adotado um único azul-preto, `#111820` (`--night`), usado com moderação em tipografia de apoio, ícones e divisórias.
+
 ## Estrutura planejada
 
 ```text
