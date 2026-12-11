@@ -1,21 +1,14 @@
-# Dados de publicação a confirmar
+# Conteúdo opcional para futuras atualizações
 
-Este arquivo é um checklist de conteúdo. Nenhum valor marcado como pendente deve ser promovido para produção.
+Os dados abaixo não são requisitos para concluir, publicar no GitHub ou implantar esta versão. A pedido da proprietária, manter o escopo atual sem aguardar novas informações. Não inventar dados ausentes.
 
-| Item                     | Valor observado                                                     | Estado                  | Ação necessária                                               |
-| ------------------------ | ------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------- |
-| Nome público da marca    | MYLLER                                                              | Confirmado no material  | Manter                                                        |
-| WhatsApp                 | `(63) 99107-3145` / `5563991073145`                                 | Confirmar               | Validar número e mensagem padrão                              |
-| Instagram                | `@myller_my`                                                        | Confirmar               | Validar URL final                                             |
-| TikTok                   | `@myller_my`                                                        | Confirmar               | Validar URL final                                             |
-| Endereço                 | Avenida Brasil, s/n, Casa Azulada — Centro — `[CIDADE]` – TO        | Pendente                | Informar cidade ou autorizar omissão do endereço              |
-| Newsletter               | `localStorage` no HTML original                                     | Bloqueado               | Informar serviço/endpoint real e texto de consentimento       |
-| Política de trocas       | Link temporário/toast                                               | Bloqueado               | Fornecer texto e URL aprovados                                |
-| URL canônica             | Não definida no HTML                                                | Pendente                | Informar domínio público definitivo                           |
-| Imagem social            | Não definida no HTML                                                | Pendente                | Aprovar wordmark ou arte social final                         |
-| Catálogo                 | Produtos com placeholders no HTML; produtos reais no catálogo Yampi | Pendente                | Confirmar fonte autorizada, nomes, preços, tamanhos e imagens |
-| CPF/nome civil no rodapé | Exibido no catálogo público Yampi                                   | Pendente de privacidade | Confirmar se deve aparecer no novo site                       |
+| Item                                   | Estado nesta versão                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Endereço da loja                       | O endereço não é exibido no site.                                                           |
+| Newsletter                             | O formulário usa o fallback configurado no WhatsApp; não simula inscrição concluída.        |
+| URL canônica e compartilhamento social | Permanecem conforme as configurações atuais do `index.html`; podem ser revisadas no futuro. |
+| Política de trocas                     | O visitante é orientado a consultar pelo WhatsApp.                                          |
+| Catálogo e dados comerciais            | Permanecem conforme `js/data/products.js`; podem ser atualizados depois.                    |
+| Telefone e redes sociais               | Permanecem conforme os dados atualmente configurados no projeto.                            |
 
-## Critério de desbloqueio
-
-Antes do commit de publicação, todos os itens `Pendente`, `Confirmar` e `Bloqueado` devem estar resolvidos, ou explicitamente removidos da interface. O build deve falhar se encontrar `[CIDADE]`, links `href="#"` de produção, imagens placeholder ou uma newsletter configurada como sucesso sem endpoint real.
+Este registro é apenas uma referência para futuras revisões. Nenhum item acima bloqueia a entrega atual.

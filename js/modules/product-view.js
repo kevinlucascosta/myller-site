@@ -26,13 +26,17 @@ export function createProductView({
     );
   }
 
-  function media(product, index = 0, large = false) {
+  function media(product, index = 0, large = false, options = {}) {
     if (product.image) {
       const source = product.localImage || product.image;
       const srcset = product.srcset
-        ? ` srcset="${escape(product.srcset)}" sizes="(min-width: 1024px) 25vw, (min-width: 700px) 33vw, 72vw"`
+        ? ` srcset="${escape(product.srcset)}" sizes="${escape(options.sizes || (large ? '(min-width: 900px) 40vw, 50vw' : '(min-width: 1024px) 25vw, (min-width: 700px) 33vw, 100vw'))}"`
         : '';
-      return `<img class="zoom" src="${escape(source)}"${srcset} alt="${escape(product.name)}" width="600" height="800" loading="lazy" decoding="async">`;
+      const loading = options.loading || (large ? 'eager' : 'lazy');
+      const priority = options.fetchPriority
+        ? ` fetchpriority="${escape(options.fetchPriority)}"`
+        : '';
+      return `<img class="zoom" src="${escape(source)}"${srcset} alt="${escape(product.name)}" width="600" height="800" loading="${escape(loading)}" decoding="async"${priority}>`;
     }
     return (
       `<div class="zoom ph ph--${(index % 3) + 1}${large ? ' ph--lg' : ''}" role="img" aria-label="${escape(product.name)}">` +
@@ -42,6 +46,14 @@ export function createProductView({
 
   function card(product, index, variant = '') {
     const modifier = variant ? ` card--${variant}` : '';
+    const imageSizes =
+      variant === 'drop'
+        ? '(min-width: 1024px) 320px, (min-width: 700px) 38vw, 72vw'
+        : variant === 'feature'
+          ? '(min-width: 720px) 100vw, 100vw'
+          : variant === 'row'
+            ? '(min-width: 720px) 50vw, (min-width: 700px) 33vw, 100vw'
+            : '(min-width: 1024px) 25vw, (min-width: 700px) 33vw, 100vw';
     const badge = ['feature', 'row'].includes(variant)
       ? '<span class="badge-launch">Lançamento</span>'
       : variant === 'drop'
@@ -49,7 +61,7 @@ export function createProductView({
         : '';
     return `<div class="card-wrap reveal" style="--d:${Math.min(index, 6) * 100}ms">
     <article class="card${modifier}">
-      <div class="card__media">${media(product, index)}${badge}</div>
+      <div class="card__media">${media(product, index, false, { sizes: imageSizes })}${badge}</div>
       <div class="card__body">
         <p class="card__cat">${escape(product.category)}</p>
         <h3 class="card__name"><button type="button" class="card__open" data-open="${escape(product.id)}">${escape(product.name)}</button></h3>

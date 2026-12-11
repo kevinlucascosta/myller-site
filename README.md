@@ -49,9 +49,9 @@ CHANGELOG.md
 README.md
 ```
 
-## Dados e conteúdo pendentes
+## Dados e conteúdo
 
-Antes da publicação, confirmar cidade/endereço, destino real da newsletter, URL canônica, política de trocas e catálogo autorizado. As imagens e produtos observados no catálogo público devem ser importados somente após validação da proprietária/licença.
+Endereço, newsletter, URL canônica, política de trocas e catálogo seguem as configurações atuais. Conforme orientação da proprietária, novas definições e a otimização do Lighthouse não são pré-requisitos para publicar esta versão. Consulte [CONTENT_INPUTS.md](CONTENT_INPUTS.md) para detalhes opcionais.
 
 ## Cadastro de produtos
 
@@ -59,7 +59,7 @@ Cada produto é cadastrado em `js/data/products.js` com identificador estável, 
 
 ## Publicação
 
-Publique a pasta inteira em qualquer hospedagem estática que sirva `index.html` por HTTPS. Antes do deploy, revise `js/config.js`, confirme os dados em `CONTENT_INPUTS.md`, execute `node tests/quality.mjs` e faça a validação visual/funcional descrita em `QA_CHECKLIST.md`. Não inclua arquivos de ambiente, credenciais ou artefatos de desenvolvimento.
+O workflow em `.github/workflows/deploy-pages.yml` executa `npm run qa` e publica `index.html`, `css/`, `js/` e `assets/` no GitHub Pages quando há push para `main`. Não inclua arquivos de ambiente, credenciais ou artefatos de desenvolvimento.
 
 ## Verificação prevista
 
@@ -67,7 +67,7 @@ A entrega final deverá documentar lint, validação HTML, testes de comportamen
 
 ## Ferramentas de qualidade
 
-As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. O W3C Validator oficial já foi executado sem erros ou avisos. Uma execução Lighthouse mobile anterior registrou 85/100/81/100; em 2026-12-11, o Chrome Lighthouse local mediu Performance 75, Acessibilidade 100, Boas práticas 81 e SEO 100 (FCP 3.453 ms, LCP 3.679 ms, TBT 0 ms, CLS 0,17). O relatório local apontou cinco requisições inseguras por usar HTTP. Performance e Boas práticas ainda exigem repetição em HTTPS publicado; o score de Performance também fica abaixo da meta ≥90.
+As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. O W3C Validator oficial já foi executado sem erros ou avisos. A auditoria Lighthouse local de 2026-12-11 mediu Performance 75, Acessibilidade 100, Boas práticas 81 e SEO 100 (FCP 3.453 ms, LCP 3.679 ms, TBT 0 ms, CLS 0,17); esse resultado é uma referência e não bloqueia a publicação atual, conforme orientação da proprietária.
 
 O teste estrutural sem dependências externas pode ser executado com:
 

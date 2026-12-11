@@ -88,10 +88,6 @@
   display: flex;
   align-items: center;
   height: 76px;
-  transition: height 0.4s var(--ease);
-}
-.header.is-scrolled .header__inner {
-  height: 64px;
 }
 .logo {
   font-family: var(--serif);
@@ -839,5 +835,11 @@
 @media (min-width: 640px) and (max-width: 1099px) {
   .footer {
     padding-bottom: calc(170px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 699px) {
+  .hero__blob {
+    animation: none;
   }
 }

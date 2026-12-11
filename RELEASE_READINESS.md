@@ -3,7 +3,7 @@
 ## Estado atual
 
 Branch de trabalho: `feat/animacoes`  
-Tag de release: ainda não criada; a tag `v1.0.0` fica condicionada aos gates externos.
+Tag de release: ainda não criada.
 
 ## Gates aprovados
 
@@ -18,14 +18,14 @@ Tag de release: ainda não criada; a tag `v1.0.0` fica condicionada aos gates ex
 
 - W3C Validator oficial: 0 erros, 0 avisos; 30 mensagens informativas sobre barras finais em elementos void.
 
-## Gates externos pendentes
+## Evidências e limites conhecidos
 
-- Lighthouse mobile com meta mínima de 90 em Performance, Acessibilidade, Boas Práticas e SEO.
-- QA visual/funcional em 360, 768, 1024 e 1440 px, nos dois temas e com movimento reduzido.
-- Console e rede em navegador real.
+- QA visual/funcional completo em todos os viewports, temas e movimento reduzido não foi concluído.
+- A última auditoria Lighthouse local marcou 75/100/81/100 (Performance/Acessibilidade/Boas práticas/SEO); não é gate desta entrega conforme orientação da proprietária.
+- Git remoto e serviço de hospedagem ainda não configurados.
 
-O Lighthouse foi executado localmente com 85 em Performance, 100 em Acessibilidade, 81 em Boas práticas e 100 em SEO. Performance ainda foi afetada pelo ambiente de auditoria; Boas práticas marca HTTP local como não seguro. Confirmar novamente em HTTPS publicado, sem extensões injetadas, antes de marcar o gate final.
+O último Lighthouse local usou HTTP e registrou cinco requisições inseguras. A proprietária dispensou a otimização Lighthouse como requisito para esta publicação.
 
-## Antes da publicação
+## Próximos passos de publicação
 
-Confirmar os itens de `CONTENT_INPUTS.md`, especialmente cidade/endereço, endpoint real da newsletter, domínio canônico, imagem social aprovada, política de trocas e autorização do catálogo/imagens.
+O checkout não tem `git remote` configurado e não foi encontrado um repositório MYLLER na conta GitHub conectada. Definir/criar o repositório de destino, enviar a branch e escolher o serviço de hospedagem para o deploy HTTPS. Os dados descritos em `CONTENT_INPUTS.md` não bloqueiam estes passos.
