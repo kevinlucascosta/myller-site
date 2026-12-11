@@ -93,7 +93,8 @@ assert.match(
 assert.match(html, /css\/themes\.css/, 'tema deve ser carregado');
 assert.match(html, /css\/animations\.css/, 'animações devem ser carregadas');
 assert.match(main, /window\.__myllerReady\s*=\s*true/, 'bootstrap deve sinalizar prontidão');
-assert.match(main, /toggleAttribute\('inert'/, 'overlays devem isolar o fundo com inert');
+const overlays = await readFile('js/modules/overlays.js', 'utf8');
+assert.match(overlays, /toggleAttribute\('inert'/, 'overlays devem isolar o fundo com inert');
 assert.doesNotMatch(main, /image\s*:\s*["']{2}/, 'catálogo não deve voltar a usar imagens vazias');
 assert.equal(
   (products.match(/id:\s*['"]/g) ?? []).length,
@@ -125,7 +126,7 @@ assert.equal(
   'camadas fechadas devem iniciar inert',
 );
 assert.match(
-  main,
+  overlays,
   /toggleAttribute\('inert', layer !== active\)/,
   'camada ativa deve ser a única interativa',
 );

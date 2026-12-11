@@ -6,6 +6,7 @@ import { createProductView } from './modules/product-view.js';
 import { createCart } from './modules/cart.js';
 import { initNewsletter } from './modules/newsletter.js';
 import { createCatalog } from './modules/catalog.js';
+import { createOverlayController } from './modules/overlays.js';
 
 /* =========================================================
    MYLLER — script
@@ -42,113 +43,11 @@ import { createCatalog } from './modules/catalog.js';
   }
 
   /* ---------- 4. OVERLAYS (menu, sacola, modal) ---------- */
-  const FOCUSABLE =
-    'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
-  const layerStack = [];
-  let lockCount = 0;
-  let pendingFocusTimer = null;
-  const backgroundNodes = $$('body > *:not(.layer):not(script)');
-
-  function syncBackgroundInert() {
-    const active = layerStack[layerStack.length - 1] || null;
-    backgroundNodes.forEach((node) => node.toggleAttribute('inert', Boolean(active)));
-    $$('.layer').forEach((layer) => layer.toggleAttribute('inert', layer !== active));
-  }
-
-  syncBackgroundInert();
-
-  function lockScroll() {
-    if (lockCount++ === 0) {
-      const sbw = window.innerWidth - document.documentElement.clientWidth;
-      document.documentElement.style.setProperty('--sbw', sbw + 'px');
-      document.documentElement.classList.add('is-locked');
-    }
-  }
-  function unlockScroll() {
-    lockCount = Math.max(0, lockCount - 1);
-    if (lockCount === 0) document.documentElement.classList.remove('is-locked');
-  }
-  function syncExpanded() {
-    $('#burger').setAttribute(
-      'aria-expanded',
-      String($('#menuLayer').classList.contains('is-open')),
-    );
-  }
-  function openLayer(layer, focusSel) {
-    if (layer.classList.contains('is-open')) return;
-    layer._returnFocus = document.activeElement;
-    layer.classList.add('is-open');
-    layer.setAttribute('aria-hidden', 'false');
-    layerStack.push(layer);
-    syncBackgroundInert();
-    lockScroll();
-    syncExpanded();
-    const target =
-      (focusSel && $(focusSel, layer)) ||
-      $('[data-close]:not(.layer__scrim)', layer) ||
-      $(FOCUSABLE, layer);
-    clearTimeout(pendingFocusTimer);
-    pendingFocusTimer = setTimeout(() => {
-      pendingFocusTimer = null;
-      if (layer.classList.contains('is-open') && target) target.focus({ preventScroll: true });
-    }, 50);
-  }
-  function closeLayer(layer) {
-    if (!layer.classList.contains('is-open')) return;
-    clearTimeout(pendingFocusTimer);
-    pendingFocusTimer = null;
-    layer.classList.remove('is-open');
-    layer.setAttribute('aria-hidden', 'true');
-    const i = layerStack.indexOf(layer);
-    if (i > -1) layerStack.splice(i, 1);
-    syncBackgroundInert();
-    unlockScroll();
-    syncExpanded();
-    const r = layer._returnFocus;
-    if (r && document.contains(r) && r.focus) r.focus({ preventScroll: true });
-  }
-  function closeAllLayers() {
-    layerStack.slice().forEach(closeLayer);
-  }
-
-  function focusables(root) {
-    return $$(FOCUSABLE, root).filter((el) => el.getClientRects().length > 0);
-  }
-  document.addEventListener('keydown', (e) => {
-    const top = layerStack[layerStack.length - 1];
-    if (!top) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeLayer(top);
-      return;
-    }
-    if (e.key === 'Tab') {
-      // foco preso dentro do overlay
-      const f = focusables(top);
-      if (!f.length) {
-        e.preventDefault();
-        return;
-      }
-      const first = f[0],
-        last = f[f.length - 1];
-      if (!top.contains(document.activeElement)) {
-        e.preventDefault();
-        first.focus();
-      } else if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  });
-  document.addEventListener('click', (e) => {
-    const c = e.target.closest('[data-close]');
-    if (c) {
-      const layer = c.closest('.layer');
-      if (layer) closeLayer(layer);
-    }
+  const { openLayer, closeLayer, closeAllLayers } = createOverlayController({
+    document,
+    window,
+    menuButton: $('#burger'),
+    menuLayer: $('#menuLayer'),
   });
 
   /* ---------- 5. HEADER, SCROLLSPY, ÂNCORAS ---------- */
