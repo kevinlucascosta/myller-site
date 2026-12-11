@@ -1,5 +1,9 @@
 # Checklist de QA — MYLLER
 
+## Evidência da última execução
+
+Em 2026-12-10, o servidor local iniciou em `http://127.0.0.1:4173/index.html` sem erro. O navegador Brave, porém, não conseguiu abrir o socket local e retornou `ERR_CONNECTION_TIMED_OUT`. Portanto, a validação visual, Lighthouse, console e W3C permanecem inconclusivas neste ambiente; os itens abaixo só devem ser marcados após uma execução em navegador com acesso ao servidor.
+
 ## Matriz de visualização
 
 Executar em 360×844, 768×1024, 1024×768 e 1440×900:
