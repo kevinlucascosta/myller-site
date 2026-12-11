@@ -55,3 +55,7 @@ Na versão modular, cada produto será cadastrado em `js/data/products.js` com i
 ## Verificação prevista
 
 A entrega final deverá documentar lint, validação HTML, testes de comportamento, Lighthouse mobile e QA manual em 360, 768, 1024 e 1440 px, nos dois temas e com movimento reduzido.
+
+## Ferramentas de qualidade
+
+As configurações mínimas de Prettier, ESLint flat config e Stylelint já estão versionadas. As dependências serão adicionadas quando a estrutura modular for implementada, evitando introduzir um gerenciador ou dependências no baseline original.
