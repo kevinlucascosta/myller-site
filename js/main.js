@@ -3,6 +3,7 @@ import { FILTERS, PRODUCTS } from './data/products.js';
 import { store } from './modules/storage.js';
 import { waLink } from './modules/whatsapp.js';
 import { createProductView } from './modules/product-view.js';
+import { createCart } from './modules/cart.js';
 
 /* =========================================================
    MYLLER — script
@@ -447,31 +448,10 @@ import { createProductView } from './modules/product-view.js';
   });
 
   /* ---------- 9. SACOLA ---------- */
-  function loadCart() {
-    const raw = store.get(CONFIG.cartKey, []);
-    if (!Array.isArray(raw)) return [];
-    return raw
-      .filter(
-        (i) =>
-          i &&
-          byId(i.id) &&
-          byId(i.id).sizes.includes(i.size) &&
-          Number.isInteger(i.qty) &&
-          i.qty > 0,
-      )
-      .map((i) => ({ id: i.id, size: i.size, qty: Math.min(i.qty, 99) }));
-  }
-  let cart = loadCart();
-  const saveCart = () => store.set(CONFIG.cartKey, cart);
-  const cartCount = () => cart.reduce((n, i) => n + i.qty, 0);
-  const cartTotal = () =>
-    cart.reduce((sum, i) => sum + Math.round(byId(i.id).pricePix * 100) * i.qty, 0) / 100;
+  const cart = createCart({ products: PRODUCTS, storage: store, storageKey: CONFIG.cartKey });
 
   function addToCart(id, size, qty) {
-    const found = cart.find((i) => i.id === id && i.size === size); // mesmo produto + mesmo tamanho soma
-    if (found) found.qty = Math.min(99, found.qty + qty);
-    else cart.push({ id, size, qty });
-    saveCart();
+    if (!cart.add(id, size, qty)) return;
     renderCart();
     const badge = $('#cartCount');
     badge.classList.remove('bump');
@@ -480,7 +460,8 @@ import { createProductView } from './modules/product-view.js';
     toast('Peça adicionada à sacola');
   }
   function renderCart() {
-    const count = cartCount();
+    const items = cart.items;
+    const count = cart.count();
     const btn = $('#cartBtn');
     $('#cartCount').textContent = count > 99 ? '99+' : count;
     btn.classList.toggle('has-items', count > 0);
@@ -492,7 +473,7 @@ import { createProductView } from './modules/product-view.js';
 
     const body = $('#cartBody'),
       foot = $('#cartFoot');
-    if (!cart.length) {
+    if (!items.length) {
       foot.hidden = true;
       body.innerHTML = `<div class="cart-empty"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>
       <h3>Sua sacola está vazia</h3><p>Que tal dar uma olhadinha nas nossas peças? Tem muita novidade linda por aqui.</p>
@@ -502,7 +483,7 @@ import { createProductView } from './modules/product-view.js';
     foot.hidden = false;
     body.innerHTML =
       '<ul class="cart-list">' +
-      cart
+      items
         .map((i) => {
           const p = byId(i.id);
           return `<li class="cart-item" data-id="${esc(i.id)}" data-size="${esc(i.size)}">
@@ -522,9 +503,9 @@ import { createProductView } from './modules/product-view.js';
         })
         .join('') +
       '</ul>';
-    $('#cartTotal').textContent = BRL(cartTotal());
+    $('#cartTotal').textContent = BRL(cart.total());
 
-    const lines = cart.map((i, n) => {
+    const lines = items.map((i, n) => {
       const p = byId(i.id);
       return `${n + 1}. ${p.name} — Tam. ${i.size} — ${i.qty}x — ${BRL(p.pricePix * i.qty)}`;
     });
@@ -532,7 +513,7 @@ import { createProductView } from './modules/product-view.js';
       'Olá! Gostaria de finalizar meu pedido na MYLLER:\n\n' +
       lines.join('\n') +
       '\n\nTotal no Pix: ' +
-      BRL(cartTotal()) +
+      BRL(cart.total()) +
       '\n\nPode me passar o valor do frete? Obrigada!';
     $('#checkoutBtn').href = waLink(msg);
   }
@@ -540,13 +521,12 @@ import { createProductView } from './modules/product-view.js';
     const b = e.target.closest('[data-cart]');
     if (!b) return;
     const li = b.closest('.cart-item');
-    const item = cart.find((i) => i.id === li.dataset.id && i.size === li.dataset.size);
-    if (!item) return;
     const act = b.dataset.cart;
-    if (act === 'plus') item.qty = Math.min(99, item.qty + 1);
-    if (act === 'minus') item.qty = Math.max(1, item.qty - 1);
-    if (act === 'remove') cart = cart.filter((i) => i !== item);
-    saveCart();
+    const id = li.dataset.id;
+    const size = li.dataset.size;
+    if (act === 'plus') cart.change(id, size, 1);
+    if (act === 'minus') cart.change(id, size, -1);
+    if (act === 'remove') cart.remove(id, size);
     renderCart();
     if (act === 'remove') {
       const next = $('.remove', $('#cartBody')) || $('#cartBody a.btn');

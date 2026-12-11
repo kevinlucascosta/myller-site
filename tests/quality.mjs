@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const { store } = await import('../js/modules/storage.js');
 const { waLink } = await import('../js/modules/whatsapp.js');
+const { createCart } = await import('../js/modules/cart.js');
 
 const html = await readFile('index.html', 'utf8');
 const main = await readFile('js/main.js', 'utf8');
@@ -21,6 +22,7 @@ for (const path of [
   'js/modules/storage.js',
   'js/modules/whatsapp.js',
   'js/modules/product-view.js',
+  'js/modules/cart.js',
   'css/tokens.css',
   'css/base.css',
   'css/components.css',
@@ -139,6 +141,25 @@ assert.deepEqual(
   'storage deve manter fallback em memória',
 );
 assert.match(waLink('Olá MYLLER'), /%C3%98|%C3%A1/, 'WhatsApp deve codificar a mensagem');
+
+const cartMemory = new Map();
+const cartStorage = {
+  get: (key, fallback) => cartMemory.get(key) ?? fallback,
+  set: (key, value) => cartMemory.set(key, structuredClone(value)),
+};
+const model = createCart({
+  products: [{ id: 'item', sizes: ['P', 'M'], pricePix: 9.99 }],
+  storage: cartStorage,
+  storageKey: 'cart-test',
+});
+assert.equal(model.add('item', 'P', 2), true, 'sacola deve aceitar item e tamanho válidos');
+assert.equal(model.add('missing', 'P', 1), false, 'sacola deve rejeitar produto inválido');
+assert.equal(model.add('item', 'X', 1), false, 'sacola deve rejeitar tamanho inválido');
+assert.equal(model.total(), 19.98, 'total deve usar centavos inteiros');
+model.change('item', 'P', 1);
+assert.equal(model.count(), 3, 'quantidade deve atualizar pelo modelo');
+model.remove('item', 'P');
+assert.equal(model.count(), 0, 'remoção deve limpar o estado da sacola');
 
 const audit = spawnSync(process.execPath, ['scripts/audit-source.mjs', 'index.html'], {
   encoding: 'utf8',
