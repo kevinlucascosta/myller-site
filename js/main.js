@@ -1,3 +1,6 @@
+import { CONFIG } from './config.js';
+import { FILTERS, PRODUCTS } from './data/products.js';
+
 /* =========================================================
    MYLLER — script
    1. Dados  2. Config  3. Utilitários  4. Overlays
@@ -6,11 +9,6 @@
    ========================================================= */
 (function () {
 'use strict';
-
-/* ---------- 1. DADOS E CONFIGURAÇÃO ---------- */
-const PRODUCTS = window.MYLLER_PRODUCTS;
-const FILTERS = window.MYLLER_FILTERS;
-const CONFIG = window.MYLLER_CONFIG;
 
 /* ---------- 3. UTILITÁRIOS ---------- */
 const $  = (s, r = document) => r.querySelector(s);

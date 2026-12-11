@@ -32,6 +32,7 @@
 - Dividido o CSS em tokens, base, componentes, seções, overlays, elementos flutuantes e animações.
 - Removidos estilos inline fixos de ícones, título, rodapé e preço da sacola; permanecem apenas variáveis inline de animação.
 - Centralizadas as URLs de WhatsApp em `js/main.js` e adicionada uma região semântica ao rodapé.
+- Convertidos o bootstrap principal, a configuração e o catálogo para ES modules com imports explícitos.
 
 ### Documentação e baseline
 

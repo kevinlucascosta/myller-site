@@ -20,7 +20,7 @@ Depois, abra `http://127.0.0.1:4173/` no navegador. O servidor é apenas para de
 
 ## Paleta
 
-O azul de marca `#275A85` permanece preservado. Para detalhes escuros foi adotado um único azul-preto, `#111820` (`--night`), usado com moderação em tipografia de apoio, ícones e divisórias.
+O azul de marca `#275A85` permanece preservado. Para detalhes escuros foi adotado um único azul-preto, `#111820` (`--night`), usado com moderação em tipografia de apoio, ícones e divisórias. O bootstrap principal, a configuração e o catálogo usam ES modules nativos do navegador.
 
 ## Estrutura atual
 
