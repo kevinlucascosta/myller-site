@@ -1,0 +1,31 @@
+/* Motion layer: opacity/transform only, with a complete reduced-motion fallback. */
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 600;
+  height: 3px;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--night, #111820);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.progressive-visual__word {
+  opacity: .28;
+  transition: opacity .28s var(--ease, ease);
+}
+
+.progressive-visual__word.is-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress { display: none; }
+  .progressive-visual__word,
+  .progressive-visual__word.is-on { opacity: 1; transition: none; }
+}
