@@ -4,6 +4,7 @@ import { store } from './modules/storage.js';
 import { waLink } from './modules/whatsapp.js';
 import { createProductView } from './modules/product-view.js';
 import { createCart } from './modules/cart.js';
+import { initNewsletter } from './modules/newsletter.js';
 
 /* =========================================================
    MYLLER — script
@@ -536,57 +537,13 @@ import { createCart } from './modules/cart.js';
   $('#cartBtn').addEventListener('click', () => openLayer($('#cartLayer')));
 
   /* ---------- 10. NEWSLETTER ---------- */
-  (async function newsletter() {
-    const form = $('#nlForm'),
-      input = $('#nlEmail'),
-      msg = $('#nlMsg');
-    const valid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-    const show = (text, type) => {
-      msg.className = 'nl__msg ' + (type ? 'is-' + type : '');
-      msg.innerHTML =
-        type === 'success'
-          ? '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span></span>'
-          : '<span></span>';
-      $('span', msg).textContent = text;
-    };
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = input.value.trim().toLowerCase();
-      input.removeAttribute('aria-invalid');
-      if (!valid(email)) {
-        input.setAttribute('aria-invalid', 'true');
-        show('Digite um e-mail válido, como nome@email.com.', 'error');
-        input.focus();
-        return;
-      }
-      try {
-        if (CONFIG.newsletterEndpoint) {
-          const response = await fetch(CONFIG.newsletterEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email }),
-          });
-          if (!response.ok) throw new Error('newsletter request failed');
-          show(
-            'Cadastro confirmado! Você vai receber nossas novidades em primeira mão.',
-            'success',
-          );
-        } else {
-          const message = `Olá! Quero receber novidades da MYLLER. Meu e-mail é ${email}.`;
-          const popup = window.open(waLink(message), '_blank', 'noopener,noreferrer');
-          if (!popup) throw new Error('newsletter WhatsApp window blocked');
-          show('Abrimos o WhatsApp para confirmar seu cadastro.', 'success');
-        }
-        form.reset();
-      } catch {
-        show(
-          'Não foi possível concluir agora. Tente novamente ou fale conosco pelo WhatsApp.',
-          'error',
-        );
-      }
-    });
-    input.addEventListener('input', () => input.removeAttribute('aria-invalid'));
-  })();
+  initNewsletter({
+    form: $('#nlForm'),
+    input: $('#nlEmail'),
+    message: $('#nlMsg'),
+    endpoint: CONFIG.newsletterEndpoint,
+    createWhatsAppLink: waLink,
+  });
 
   /* ---------- 11. REVEAL ON SCROLL ---------- */
   let revealIO = null;

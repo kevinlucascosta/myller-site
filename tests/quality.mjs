@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 const { store } = await import('../js/modules/storage.js');
 const { waLink } = await import('../js/modules/whatsapp.js');
 const { createCart } = await import('../js/modules/cart.js');
+const { initNewsletter } = await import('../js/modules/newsletter.js');
 
 const html = await readFile('index.html', 'utf8');
 const main = await readFile('js/main.js', 'utf8');
@@ -23,6 +24,7 @@ for (const path of [
   'js/modules/whatsapp.js',
   'js/modules/product-view.js',
   'js/modules/cart.js',
+  'js/modules/newsletter.js',
   'css/tokens.css',
   'css/base.css',
   'css/components.css',
@@ -82,8 +84,8 @@ assert.match(
   'topbar deve atualizar o estado de pausa',
 );
 assert.match(
-  main,
-  /const popup = window\.open\(waLink\(message\)/,
+  await readFile('js/modules/newsletter.js', 'utf8'),
+  /if \(!openWindow\(/,
   'newsletter deve detectar bloqueio do WhatsApp',
 );
 assert.match(html, /css\/themes\.css/, 'tema deve ser carregado');
@@ -141,6 +143,51 @@ assert.deepEqual(
   'storage deve manter fallback em memória',
 );
 assert.match(waLink('Olá MYLLER'), /%C3%98|%C3%A1/, 'WhatsApp deve codificar a mensagem');
+
+let submitHandler;
+let newsletterText = '';
+let testEmail = ' CLIENTE@EXEMPLO.COM ';
+const newsletterInput = {
+  value: testEmail,
+  removeAttribute() {},
+  setAttribute() {},
+  focus() {},
+  addEventListener() {},
+};
+const newsletterForm = {
+  addEventListener(type, handler) {
+    if (type === 'submit') submitHandler = handler;
+  },
+  removeEventListener() {},
+  reset() {},
+};
+const newsletterMessage = {
+  className: '',
+  innerHTML: '',
+  querySelector: () => ({
+    set textContent(value) {
+      newsletterText = value;
+    },
+  }),
+};
+initNewsletter({
+  form: newsletterForm,
+  input: newsletterInput,
+  message: newsletterMessage,
+  endpoint: 'https://newsletter.example/subscribe',
+  createWhatsAppLink: () => '',
+  request: async (_endpoint, options) => ({
+    ok: JSON.parse(options.body).email === 'cliente@exemplo.com',
+  }),
+  openWindow: () => ({}),
+});
+await submitHandler({ preventDefault() {} });
+assert.match(
+  newsletterMessage.className,
+  /is-success/,
+  'newsletter deve confirmar resposta HTTP ok',
+);
+assert.match(newsletterText, /Cadastro confirmado/);
 
 const cartMemory = new Map();
 const cartStorage = {

@@ -7,6 +7,7 @@ const root = resolve(file, '..');
 let linkedTheme = '';
 let linkedMain = '';
 let linkedData = '';
+let linkedNewsletter = '';
 try {
   linkedTheme = await readFile(resolve(root, 'css/themes.css'), 'utf8');
 } catch {
@@ -22,7 +23,12 @@ try {
 } catch {
   // The check below will report missing product data.
 }
-const scannedSource = `${source}\n${linkedTheme}\n${linkedMain}\n${linkedData}`;
+try {
+  linkedNewsletter = await readFile(resolve(root, 'js/modules/newsletter.js'), 'utf8');
+} catch {
+  // The check below will report missing newsletter behavior.
+}
+const scannedSource = `${source}\n${linkedTheme}\n${linkedMain}\n${linkedData}\n${linkedNewsletter}`;
 
 const checks = [
   {
@@ -33,9 +39,9 @@ const checks = [
   {
     id: 'newsletter-endpoint',
     pass:
-      /fetch\s*\(/.test(scannedSource) ||
+      /request\(endpoint/.test(scannedSource) ||
       /action\s*=/.test(scannedSource) ||
-      /waLink\(message/.test(scannedSource),
+      /openWindow\(createWhatsAppLink\(/.test(scannedSource),
     detail: 'newsletter possui endpoint HTTP ou fallback explícito no WhatsApp',
   },
   {
