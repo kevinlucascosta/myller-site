@@ -1,0 +1,45 @@
+{
+  "name": "myller-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend da MYLLER (API REST) - fundação (Etapa 1, Prisma 7).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "start": "node --env-file=.env dist/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate",
+    "prisma:migrate": "echo \"Bloqueado: migrations somente quando autorizado (Etapa 2+)\" && exit 1",
+    "prisma:seed": "echo \"Bloqueado: seed somente quando autorizado (Etapa 5)\" && exit 1",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "zod": "^4.6.7",
+    "@prisma/adapter-pg": "^7.0.0",
+    "pg": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
+    "prisma": "^7.0.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "@types/pg": "^8.0.0"
+  }
+}
