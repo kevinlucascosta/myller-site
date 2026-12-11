@@ -131,6 +131,41 @@
   }
 }
 
+/* Theme change: reveal the incoming snapshot from the toggle's viewport position. */
+@supports (view-transition-name: root) {
+  ::view-transition-group(root) {
+    animation: none;
+  }
+
+  ::view-transition-image-pair(root) {
+    isolation: isolate;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+    clip-path: circle(0 at var(--theme-transition-x, 50vw) var(--theme-transition-y, 50vh));
+    animation: theme-color-wipe 1.3s cubic-bezier(0.2, 0.72, 0.18, 1) both;
+  }
+
+  @keyframes theme-color-wipe {
+    to {
+      clip-path: circle(150vmax at var(--theme-transition-x, 50vw) var(--theme-transition-y, 50vh));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-new(root) {
+      clip-path: none;
+      animation: none;
+    }
+  }
+}
+
 /* Motion layer: opacity/transform only, with a complete reduced-motion fallback. */
 .reading-progress {
   position: fixed;

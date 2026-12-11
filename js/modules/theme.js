@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'myller_theme_v1';
 const media = window.matchMedia('(prefers-color-scheme: dark)');
 const metaTheme = document.querySelector('meta[name="theme-color"]');
+let themeChangeVersion = 0;
 
 function readChoice() {
   try {
@@ -36,6 +37,63 @@ function applyTheme(theme, explicit = false) {
   if (explicit) writeChoice(theme);
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function changeTheme(theme, toggle) {
+  const version = ++themeChangeVersion;
+  const currentTheme = document.documentElement.dataset.theme || systemTheme();
+  const transitionApi = document.startViewTransition;
+
+  if (!transitionApi || prefersReducedMotion() || currentTheme === theme) {
+    applyTheme(theme, true);
+    return;
+  }
+
+  // A second click during the wipe should take effect immediately and avoid
+  // queuing snapshots that could finish out of order.
+  if (document.activeViewTransition) {
+    document.activeViewTransition.skipTransition();
+    applyTheme(theme, true);
+    return;
+  }
+
+  const toggleLabel = toggle.closest('.toggleWrapper')?.querySelector('.toggle');
+  const bounds = (toggleLabel || toggle).getBoundingClientRect();
+  const previousChecked = currentTheme === 'dark';
+  document.documentElement.style.setProperty(
+    '--theme-transition-x',
+    `${bounds.left + bounds.width / 2}px`,
+  );
+  document.documentElement.style.setProperty(
+    '--theme-transition-y',
+    `${bounds.top + bounds.height / 2}px`,
+  );
+
+  // The input changes before its `change` listener runs. Restore its old state
+  // so the outgoing snapshot matches the currently visible theme.
+  toggle.checked = previousChecked;
+
+  let transition;
+  try {
+    transition = transitionApi.call(document, () => {
+      if (version === themeChangeVersion) applyTheme(theme, true);
+    });
+  } catch {
+    if (version === themeChangeVersion) applyTheme(theme, true);
+    document.documentElement.style.removeProperty('--theme-transition-x');
+    document.documentElement.style.removeProperty('--theme-transition-y');
+    return;
+  }
+
+  const cleanTransitionOrigin = () => {
+    document.documentElement.style.removeProperty('--theme-transition-x');
+    document.documentElement.style.removeProperty('--theme-transition-y');
+  };
+  transition.finished.then(cleanTransitionOrigin, cleanTransitionOrigin);
+}
+
 function createToggle() {
   const actions = document.querySelector('.header__actions');
   const cart = document.querySelector('#cartBtn');
@@ -59,7 +117,7 @@ function createToggle() {
     </label>`;
   const toggle = wrapper.querySelector('#themeToggle');
   toggle.addEventListener('change', () => {
-    applyTheme(toggle.checked ? 'dark' : 'light', true);
+    changeTheme(toggle.checked ? 'dark' : 'light', toggle);
   });
   actions.insertBefore(wrapper, cart);
 }
