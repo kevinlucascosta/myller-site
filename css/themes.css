@@ -1,7 +1,7 @@
 /* MYLLER theme overrides: semantic surfaces over the original visual language. */
 :root {
-  /* Única cor escura de detalhe: azul-preto que harmoniza com o azul MYLLER. */
-  --night: #111820;
+  /* Preto profundo da nova identidade de luxo moderno. */
+  --night: #0b1017;
   --ink: var(--night);
 }
 
@@ -19,19 +19,20 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
   --white: var(--night);
-  --off: #17222d;
-  --blue-50: #1d3448;
-  --blue-200: #426b8b;
-  --gray: #202b35;
-  --ink: #f2f6f8;
-  --muted: #b4c0ca;
+  --off: #242b32;
+  --blue-50: #1b3547;
+  --blue-200: #527b91;
+  --gray: #242b32;
+  --ink: #dce8ef;
+  --muted: #a8d5ea;
   --surface: var(--night);
-  --surface-raised: #1a2732;
-  --surface-soft: #203344;
-  --text: #f2f6f8;
-  --text-muted: #b4c0ca;
-  --border: #426b8b;
-  --accent-text: #a9d3f1;
+  --surface-raised: #242b32;
+  --surface-soft: #1b3547;
+  --text: #dce8ef;
+  --text-muted: #a8d5ea;
+  --border: #527b91;
+  --accent-text: #a8d5ea;
+  --gold: #d5b85a;
 }
 
 :root[data-theme='dark'] body {
@@ -50,7 +51,7 @@
   background: var(--surface-raised);
 }
 :root[data-theme='dark'] .header.is-scrolled {
-  background: rgba(16, 24, 32, 0.86);
+  background: rgba(11, 16, 23, 0.86);
 }
 :root[data-theme='dark'] .hero,
 :root[data-theme='dark'] .section--tint,
@@ -70,6 +71,26 @@
 :root[data-theme='dark'] .btn--ghost {
   color: var(--accent-text);
   border-color: var(--accent-text);
+}
+:root[data-theme='dark'] .logo,
+:root[data-theme='dark'] .eyebrow,
+:root[data-theme='dark'] .hero__title em,
+:root[data-theme='dark'] .about__quote,
+:root[data-theme='dark'] .price__pix,
+:root[data-theme='dark'] .badge-off,
+:root[data-theme='dark'] .section-title::after {
+  color: var(--accent-text);
+}
+:root[data-theme='dark'] .section-title::after {
+  background: var(--accent-text);
+}
+:root[data-theme='dark'] .badge-off {
+  background: var(--blue-50);
+}
+:root[data-theme='dark'] .badge-launch,
+:root[data-theme='dark'] .badge-launch--soft {
+  background: var(--gold);
+  color: var(--night);
 }
 :root[data-theme='dark'] .pill {
   color: var(--text);

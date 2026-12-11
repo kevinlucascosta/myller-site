@@ -11,6 +11,8 @@ Tag de release: ainda não criada; a tag `v1.0.0` fica condicionada aos gates ex
 - `npm audit --audit-level=high` — 0 vulnerabilidades.
 - Auditoria de fonte — sem `[CIDADE]`, imagens vazias, links temporários ou URLs de WhatsApp duplicadas; `hardcodedWhiteTokens: 0`.
 - Histórico Git — commits atômicos por fase, com branches `refactor/estrutura`, `fix/correcoes`, `feat/modo-escuro` e `feat/animacoes`.
+- Identidade visual — nova paleta aplicada nos tokens, mapa, superfícies, topbar e temas claro/escuro.
+- Assets — seis produtos com WebP local responsivo (`srcset`/`sizes`) e fontes oficiais self-hosted.
 
 ## Gate externo aprovado
 
@@ -22,7 +24,7 @@ Tag de release: ainda não criada; a tag `v1.0.0` fica condicionada aos gates ex
 - QA visual/funcional em 360, 768, 1024 e 1440 px, nos dois temas e com movimento reduzido.
 - Console e rede em navegador real.
 
-O navegador disponível não conseguiu acessar o servidor local `127.0.0.1:4173` e retornou `ERR_CONNECTION_TIMED_OUT`; por isso os gates de navegador não foram marcados como aprovados.
+O Lighthouse foi executado localmente com 85 em Performance, 100 em Acessibilidade, 81 em Boas práticas e 100 em SEO. Performance ainda foi afetada pelo ambiente de auditoria; Boas práticas marca HTTP local como não seguro. Confirmar novamente em HTTPS publicado, sem extensões injetadas, antes de marcar o gate final.
 
 ## Antes da publicação
 

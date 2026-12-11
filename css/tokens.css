@@ -1,17 +1,19 @@
 /* ---------- 1. TOKENS ---------- */
 :root {
-  --blue: #275a85;
-  --blue-dark: #1d4768;
-  --surface-base: #ffffff;
-  --on-brand: #ffffff;
-  --on-dark: #ffffff;
+  --blue: #285c80;
+  --blue-dark: #1d435e;
+  --surface-base: #dce8ef;
+  --on-brand: #dce8ef;
+  --on-dark: #dce8ef;
   --white: var(--surface-base);
-  --off: #faf8f5;
-  --blue-50: #e8f0f7;
-  --blue-200: #c9daea;
-  --gray: #f1f2f4;
-  --ink: #1f2a36;
-  --muted: #6b7480;
+  --off: #dce8ef;
+  --blue-50: #c8dce7;
+  --blue-200: #8fb4c8;
+  --gray: #242b32;
+  --ink: #0b1017;
+  --muted: #4b5e6a;
+  --gold: #d5b85a;
+  --graphite: #242b32;
 
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Inter', system-ui, sans-serif;

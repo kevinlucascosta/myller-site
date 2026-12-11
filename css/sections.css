@@ -1,19 +1,21 @@
 /* ---------- 4. SEÇÕES ---------- */
 /* Top bar */
 .topbar {
-  background: var(--blue);
-  color: var(--on-brand);
+  background: var(--night);
+  color: var(--gold);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   padding: 9px 16px;
   display: flex;
+  align-items: center;
+  min-height: 40px;
   justify-content: center;
   text-align: center;
 }
 .topbar__toggle {
   margin-left: 12px;
-  color: var(--on-brand);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
   border-radius: 999px;
   padding: 2px 9px;
   font-size: 0.68rem;
@@ -27,6 +29,7 @@
   white-space: nowrap;
   display: flex;
   align-items: center;
+  min-height: 22px;
   gap: 12px;
 }
 .topbar__sep {
@@ -305,7 +308,7 @@
   overflow: visible;
 }
 .pulse {
-  fill: #275a85;
+  fill: #285c80;
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
@@ -711,8 +714,8 @@
 
 /* Footer */
 .footer {
-  background: var(--ink);
-  color: rgba(255, 255, 255, 0.82);
+  background: var(--night);
+  color: var(--on-dark);
   padding: 72px 0 calc(210px + env(safe-area-inset-bottom));
   font-size: 0.94rem;
 }
@@ -732,7 +735,7 @@
 .footer__brand p {
   margin-top: 16px;
   max-width: 34ch;
-  color: rgba(255, 255, 255, 0.7);
+  color: color-mix(in srgb, var(--on-dark) 70%, transparent);
 }
 .footer h3 {
   font-size: 0.74rem;

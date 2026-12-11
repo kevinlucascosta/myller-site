@@ -247,7 +247,7 @@ import { waLink } from './modules/whatsapp.js';
   }
   function mediaHTML(p, i = 0, big = false) {
     if (p.image)
-      return `<img class="zoom" src="${esc(p.image)}" alt="${esc(p.name)}" width="600" height="800" loading="lazy" decoding="async">`;
+      return `<img class="zoom" src="${esc(p.localImage || p.image)}"${p.srcset ? ` srcset="${esc(p.srcset)}" sizes="(min-width: 1024px) 25vw, (min-width: 700px) 33vw, 72vw"` : ''} alt="${esc(p.name)}" width="600" height="800" loading="lazy" decoding="async">`;
     return (
       `<div class="zoom ph ph--${(i % 3) + 1}${big ? ' ph--lg' : ''}" role="img" aria-label="${esc(p.name)}">` +
       `<svg class="ico" aria-hidden="true"><use href="#i-hanger"/></svg><span class="ph__name">${esc(p.name)}</span></div>`

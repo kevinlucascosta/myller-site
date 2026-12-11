@@ -92,10 +92,10 @@ assert.equal(
   6,
   'catálogo esperado deve ter seis produtos',
 );
-assert.match(theme, /--night:\s*#111820/, 'paleta deve manter o detalhe azul-preto');
+assert.match(theme, /--night:\s*#0b1017/, 'paleta deve manter o preto profundo');
 assert.match(
   await readFile('css/tokens.css', 'utf8'),
-  /--on-brand:\s*#ffffff/i,
+  /--on-brand:\s*#dce8ef/i,
   'texto sobre marca deve usar token',
 );
 assert.match(animations, /prefers-reduced-motion/, 'animações devem ter fallback');

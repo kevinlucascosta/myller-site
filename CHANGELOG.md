@@ -2,6 +2,13 @@
 
 ## Não publicado
 
+### Identidade visual e performance
+
+- Atualizada a paleta para preto profundo `#0B1017`, azul petróleo `#285C80`, azul claro `#A8D5EA`, dourado `#D5B85A`, grafite `#242B32` e branco azulado `#DCE8EF`.
+- Self-hostadas as fontes Cormorant Garamond e Inter, mantendo a tipografia da marca sem dependência de Google Fonts em runtime.
+- Geradas versões WebP locais em 480/800 px para as seis imagens de produto, com `srcset` e `sizes`.
+- Corrigidos contrastes do rodapé, citação, preços e elementos de apoio no tema escuro; Lighthouse local registrou Acessibilidade 100.
+
 ### Tema escuro
 
 - Adicionados tokens semânticos e variantes de superfície para o tema escuro.

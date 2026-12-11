@@ -9,6 +9,9 @@ export const PRODUCTS = Object.freeze([
     sizes: ['P', 'M', 'G'],
     image:
       'https://images.yampi.me/assets/stores/myller2/uploads/images/conjunto-alfaiataria-marrom-m-6ab5c78048d1a-large.jpeg',
+    localImage: 'assets/img/products/conjunto-alfaiataria-marrom-480.webp',
+    srcset:
+      'assets/img/products/conjunto-alfaiataria-marrom-480.webp 480w, assets/img/products/conjunto-alfaiataria-marrom-800.webp 800w',
     description:
       'Conjunto de alfaiataria em tom marrom, pensado para looks elegantes e cheios de presença.',
   },
@@ -22,6 +25,9 @@ export const PRODUCTS = Object.freeze([
     sizes: ['P', 'M', 'G'],
     image:
       'https://images.yampi.me/assets/stores/myller2/uploads/images/conjunto-livia-branco-6af1d3e3c9f08-large.jpg',
+    localImage: 'assets/img/products/conjunto-livia-480.webp',
+    srcset:
+      'assets/img/products/conjunto-livia-480.webp 480w, assets/img/products/conjunto-livia-800.webp 800w',
     description: 'Conjunto delicado e atual, escolhido com carinho para você se sentir confiante.',
   },
   {
@@ -34,6 +40,9 @@ export const PRODUCTS = Object.freeze([
     sizes: ['P', 'M', 'G'],
     image:
       'https://images.yampi.me/assets/stores/myller2/uploads/images/conjunto-lyris-preto-6af1d2a12f51b-large.jpg',
+    localImage: 'assets/img/products/conjunto-lyris-480.webp',
+    srcset:
+      'assets/img/products/conjunto-lyris-480.webp 480w, assets/img/products/conjunto-lyris-800.webp 800w',
     description: 'Conjunto versátil para produções estilosas, do dia a dia aos momentos especiais.',
   },
   {
@@ -46,6 +55,9 @@ export const PRODUCTS = Object.freeze([
     sizes: ['P', 'M', 'G'],
     image:
       'https://images.yampi.me/assets/stores/myller2/uploads/images/blusa-alca-fina-amarelo-bb-6af1d18f47a53-large.jpg',
+    localImage: 'assets/img/products/blusa-alca-fina-480.webp',
+    srcset:
+      'assets/img/products/blusa-alca-fina-480.webp 480w, assets/img/products/blusa-alca-fina-800.webp 800w',
     description: 'Blusa de alça fina, leve e fácil de combinar.',
   },
   {
@@ -58,6 +70,9 @@ export const PRODUCTS = Object.freeze([
     sizes: ['P', 'M', 'G'],
     image:
       'https://images.yampi.me/assets/stores/myller2/uploads/images/vestido-lua-6af1cfe499faa-large.jpg',
+    localImage: 'assets/img/products/vestido-lua-480.webp',
+    srcset:
+      'assets/img/products/vestido-lua-480.webp 480w, assets/img/products/vestido-lua-800.webp 800w',
     description: 'Vestido para quem ama feminilidade e conforto em um só look.',
   },
   {
@@ -70,6 +85,9 @@ export const PRODUCTS = Object.freeze([
     sizes: ['P', 'M', 'G'],
     image:
       'https://images.yampi.me/assets/stores/myller2/uploads/images/vestido-mavi-azul-degrade-6a68d686306a7-large.jpg',
+    localImage: 'assets/img/products/vestido-mavi-azul-degrade-480.webp',
+    srcset:
+      'assets/img/products/vestido-mavi-azul-degrade-480.webp 480w, assets/img/products/vestido-mavi-azul-degrade-800.webp 800w',
     description: 'Vestido em azul degradê, para um visual marcante e delicado.',
   },
 ]);

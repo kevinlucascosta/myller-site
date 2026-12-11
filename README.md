@@ -20,7 +20,7 @@ Depois, abra `http://127.0.0.1:4173/` no navegador. O servidor é apenas para de
 
 ## Paleta
 
-O azul de marca `#275A85` permanece preservado. Para detalhes escuros foi adotado um único azul-preto, `#111820` (`--night`), usado com moderação em tipografia de apoio, ícones e divisórias. O bootstrap principal, a configuração e o catálogo usam ES modules nativos do navegador.
+O sistema visual usa a nova paleta MYLLER: preto profundo `#0B1017`, azul petróleo `#285C80`, azul claro `#A8D5EA`, dourado `#D5B85A`, grafite `#242B32` e branco azulado `#DCE8EF`. Os tokens semânticos preservam contraste e permitem alternância entre os temas. O bootstrap principal, a configuração e o catálogo usam ES modules nativos do navegador.
 
 ## Estrutura atual
 
@@ -28,6 +28,7 @@ O azul de marca `#275A85` permanece preservado. Para detalhes escuros foi adotad
 index.html
 assets/
   brand/
+  fonts/
   img/
   icons/
 css/
@@ -66,7 +67,7 @@ A entrega final deverá documentar lint, validação HTML, testes de comportamen
 
 ## Ferramentas de qualidade
 
-As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. O W3C Validator oficial já foi executado sem erros ou avisos; Lighthouse e QA visual continuam pendentes de execução em um ambiente de navegador com acesso HTTP local.
+As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. O W3C Validator oficial já foi executado sem erros ou avisos. A execução local do Lighthouse mobile registrou 85 em Performance, 100 em Acessibilidade, 81 em Boas práticas e 100 em SEO; os scores de Performance/Boas práticas ainda precisam ser confirmados em HTTPS publicado, sem a interferência de extensões do ambiente.
 
 O teste estrutural sem dependências externas pode ser executado com:
 

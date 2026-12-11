@@ -14,7 +14,7 @@
 }
 /* Entrada do hero (CSS puro, termina no estado normal) */
 .rise {
-  animation: rise 1s var(--ease) backwards;
+  animation: rise 0.55s var(--ease) backwards;
   animation-delay: var(--rd, 0ms);
 }
 
@@ -24,6 +24,15 @@
     transform: translateY(34px);
   }
   to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 699px) {
+  /* O conteúdo acima da dobra deve pintar imediatamente; os efeitos de rolagem continuam ativos. */
+  .hero .rise {
+    animation: none;
     opacity: 1;
     transform: none;
   }
@@ -135,14 +144,14 @@
 .reading-progress__bar {
   width: 100%;
   height: 100%;
-  background: var(--night, #111820);
+  background: var(--night, #0b1017);
   transform: scaleX(0);
   transform-origin: left center;
   will-change: transform;
 }
 
 :root[data-theme='dark'] .reading-progress__bar {
-  background: var(--accent-text, #a9d3f1);
+  background: var(--accent-text, #a8d5ea);
 }
 
 .progressive-visual__word {
