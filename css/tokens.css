@@ -3,6 +3,13 @@
   --blue: #285c80;
   --blue-dark: #1d435e;
   --surface-base: #dce8ef;
+  --surface: #dce8ef;
+  --surface-raised: #dce8ef;
+  --surface-soft: #c8dce7;
+  --text: #0b1017;
+  --text-muted: #4b5e6a;
+  --border: #8fb4c8;
+  --accent-text: #285c80;
   --on-brand: #dce8ef;
   --on-dark: #dce8ef;
   --white: var(--surface-base);

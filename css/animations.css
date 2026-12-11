@@ -173,6 +173,13 @@
   transform-origin: center center;
 }
 
+@media (max-width: 700px), (hover: none) {
+  .hero__map-inner,
+  .about__frame {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reading-progress {
     display: none;

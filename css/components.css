@@ -364,9 +364,9 @@
     transform: scale(1.04);
   }
 }
-/* Toque (sem depender de hover) */
+/* Toque sem rotação: mantém o card estável enquanto a pessoa interage. */
 .card:active {
-  transform: perspective(1000px) translateY(-4px) rotateX(1deg) rotateY(-1deg);
+  transform: translateY(-2px);
 }
 .card:active::before {
   opacity: 1;
@@ -375,7 +375,7 @@
   transform: scale(1.04);
 }
 .card:focus-within {
-  transform: perspective(1000px) translateY(-4px);
+  transform: none;
 }
 .card:focus-within::before {
   opacity: 1;

@@ -5,6 +5,11 @@
   --ink: var(--night);
 }
 
+:root:not([data-theme='dark']) body {
+  background: var(--surface);
+  color: var(--text);
+}
+
 :root:not([data-theme='dark']) .section-title::after,
 :root:not([data-theme='dark']) .icon-btn,
 :root:not([data-theme='dark']) .btn--light,
