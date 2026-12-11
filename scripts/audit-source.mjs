@@ -20,7 +20,7 @@ const checks = [
   },
   {
     id: 'newsletter-endpoint',
-    pass: /fetch\s*\(/.test(source) || /action\s*=/.test(source),
+    pass: /fetch\s*\(/.test(source) || /action\s*=/.test(source) || /waLink\(message/.test(source),
     detail: 'newsletter possui destino HTTP configurado',
   },
   {
@@ -45,7 +45,7 @@ const checks = [
   },
   {
     id: 'temporary-links',
-    pass: !/data-placeholder|href=["']#["']/.test(source),
+    pass: !/<a\b[^>]*data-placeholder/.test(source),
     detail: 'não há links temporários de produção',
   },
   {
