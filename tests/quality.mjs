@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+
+const html = await readFile('index.html', 'utf8');
+const main = await readFile('js/main.js', 'utf8');
+const products = await readFile('js/data/products.js', 'utf8');
+const theme = await readFile('css/themes.css', 'utf8');
+const animations = await readFile('css/animations.css', 'utf8');
+
+for (const path of [
+  'js/config.js',
+  'js/data/products.js',
+  'js/main.js',
+  'js/modules/theme.js',
+  'js/modules/scroll-effects.js',
+  'css/tokens.css',
+  'css/base.css',
+  'css/components.css',
+  'css/sections.css',
+  'css/overlays.css',
+  'css/floating.css',
+  'css/themes.css',
+  'css/animations.css',
+]) {
+  await readFile(path);
+}
+
+assert.doesNotMatch(html, /<style\b/i, 'index.html deve carregar CSS externo');
+assert.match(html, /<script src="js\/main\.js"><\/script>/, 'main.js deve ser carregado');
+assert.match(html, /css\/themes\.css/, 'tema deve ser carregado');
+assert.match(html, /css\/animations\.css/, 'animações devem ser carregadas');
+assert.match(main, /window\.__myllerReady\s*=\s*true/, 'bootstrap deve sinalizar prontidão');
+assert.doesNotMatch(main, /image\s*:\s*["']{2}/, 'catálogo não deve voltar a usar imagens vazias');
+assert.equal((products.match(/id:\s*['"]/g) ?? []).length, 6, 'catálogo esperado deve ter seis produtos');
+assert.match(theme, /--night:\s*#111820/, 'paleta deve manter o detalhe azul-preto');
+assert.match(animations, /prefers-reduced-motion/, 'animações devem ter fallback');
+
+const audit = spawnSync(process.execPath, ['scripts/audit-source.mjs', 'index.html'], { encoding: 'utf8' });
+assert.equal(audit.status, 0, `preflight falhou:\n${audit.stdout}\n${audit.stderr}`);
+console.log('MYLLER quality tests: PASS');

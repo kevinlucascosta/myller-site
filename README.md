@@ -63,3 +63,9 @@ A entrega final deverá documentar lint, validação HTML, testes de comportamen
 ## Ferramentas de qualidade
 
 As configurações mínimas de Prettier, ESLint flat config e Stylelint já estão versionadas. As dependências serão adicionadas quando a estrutura modular for implementada, evitando introduzir um gerenciador ou dependências no baseline original.
+
+O teste estrutural sem dependências externas pode ser executado com:
+
+```powershell
+node tests/quality.mjs
+```
