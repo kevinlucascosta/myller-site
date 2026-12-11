@@ -32,8 +32,7 @@ function applyTheme(theme, explicit = false) {
   const next = theme === 'dark' ? 'claro' : 'escuro';
   toggle.setAttribute('aria-label', `Ativar tema ${next}`);
   toggle.setAttribute('title', `Ativar tema ${next}`);
-  toggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  toggle.querySelector('[data-theme-icon]').textContent = theme === 'dark' ? '☀' : '☾';
+  toggle.checked = theme === 'dark';
   if (explicit) writeChoice(theme);
 }
 
@@ -41,16 +40,28 @@ function createToggle() {
   const actions = document.querySelector('.header__actions');
   const cart = document.querySelector('#cartBtn');
   if (!actions || !cart || document.querySelector('#themeToggle')) return;
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'icon-btn theme-toggle';
-  button.id = 'themeToggle';
-  button.innerHTML = '<span data-theme-icon aria-hidden="true">☾</span>';
-  button.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next, true);
+  const wrapper = document.createElement('div');
+  wrapper.className = 'toggleWrapper';
+  wrapper.innerHTML = `
+    <input class="input" id="themeToggle" type="checkbox" role="switch" aria-label="Ativar tema escuro">
+    <label class="toggle" for="themeToggle">
+      <span class="toggle__handler">
+        <span class="crater crater--1"></span>
+        <span class="crater crater--2"></span>
+        <span class="crater crater--3"></span>
+      </span>
+      <span class="star star--1"></span>
+      <span class="star star--2"></span>
+      <span class="star star--3"></span>
+      <span class="star star--4"></span>
+      <span class="star star--5"></span>
+      <span class="star star--6"></span>
+    </label>`;
+  const toggle = wrapper.querySelector('#themeToggle');
+  toggle.addEventListener('change', () => {
+    applyTheme(toggle.checked ? 'dark' : 'light', true);
   });
-  actions.insertBefore(button, cart);
+  actions.insertBefore(wrapper, cart);
 }
 
 createToggle();

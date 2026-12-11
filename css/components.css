@@ -88,6 +88,193 @@
   }
 }
 
+/* Alternador dia/noite para o tema global. */
+.toggleWrapper {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 72px;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 44px;
+}
+.toggleWrapper .input {
+  position: absolute;
+  z-index: 2;
+  inset: 2px 0;
+  width: 72px;
+  height: 40px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.toggleWrapper .toggle {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #a8d5ea;
+  cursor: pointer;
+  transition: background-color 240ms var(--ease);
+}
+.toggleWrapper .toggle::before,
+.toggleWrapper .toggle::after {
+  position: absolute;
+  top: 14px;
+  z-index: 0;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  transition: color 240ms var(--ease);
+}
+.toggleWrapper .toggle::before {
+  left: 7px;
+  color: var(--blue);
+  content: 'AM';
+}
+.toggleWrapper .toggle::after {
+  right: 6px;
+  color: var(--gray);
+  content: 'PM';
+}
+.toggleWrapper .toggle__handler {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: 1;
+  display: block;
+  width: 34px;
+  height: 34px;
+  transform: rotate(-45deg);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 2px 6px rgb(11 16 23 / 30%);
+  transition:
+    transform 360ms var(--ease),
+    background-color 240ms var(--ease);
+}
+.toggleWrapper .crater {
+  position: absolute;
+  border-radius: 50%;
+  background: #8fb4c8;
+  opacity: 0;
+  transition: opacity 180ms ease-in-out;
+}
+.toggleWrapper .crater--1 {
+  top: 13px;
+  left: 7px;
+  width: 4px;
+  height: 4px;
+}
+.toggleWrapper .crater--2 {
+  top: 21px;
+  left: 16px;
+  width: 6px;
+  height: 6px;
+}
+.toggleWrapper .crater--3 {
+  top: 7px;
+  left: 18px;
+  width: 7px;
+  height: 7px;
+}
+.toggleWrapper .star {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  border-radius: 999px;
+  background: #fff;
+  transition:
+    width 240ms var(--ease),
+    height 240ms var(--ease),
+    opacity 240ms var(--ease),
+    transform 240ms var(--ease);
+}
+.toggleWrapper .star--1 {
+  top: 9px;
+  left: 30px;
+  width: 14px;
+  height: 2px;
+}
+.toggleWrapper .star--2 {
+  top: 18px;
+  left: 32px;
+  width: 13px;
+  height: 2px;
+}
+.toggleWrapper .star--3 {
+  top: 27px;
+  left: 28px;
+  width: 15px;
+  height: 2px;
+}
+.toggleWrapper .star--4,
+.toggleWrapper .star--5,
+.toggleWrapper .star--6 {
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  transform: translateX(3px);
+}
+.toggleWrapper .star--4 {
+  top: 10px;
+  left: 15px;
+}
+.toggleWrapper .star--5 {
+  top: 26px;
+  left: 20px;
+  width: 3px;
+  height: 3px;
+}
+.toggleWrapper .star--6 {
+  top: 31px;
+  left: 29px;
+}
+.toggleWrapper .input:checked + .toggle {
+  background: var(--blue);
+}
+.toggleWrapper .input:checked + .toggle::before {
+  color: #a8d5ea;
+}
+.toggleWrapper .input:checked + .toggle::after {
+  color: var(--surface);
+}
+.toggleWrapper .input:checked + .toggle .toggle__handler {
+  transform: translateX(32px);
+  background: var(--surface);
+}
+.toggleWrapper .input:checked + .toggle .crater {
+  opacity: 1;
+}
+.toggleWrapper .input:checked + .toggle .star--1 {
+  width: 2px;
+  height: 2px;
+}
+.toggleWrapper .input:checked + .toggle .star--2 {
+  width: 3px;
+  height: 3px;
+  transform: translateX(-4px);
+}
+.toggleWrapper .input:checked + .toggle .star--3 {
+  width: 2px;
+  height: 2px;
+  transform: translateX(-6px);
+}
+.toggleWrapper .input:checked + .toggle .star--4,
+.toggleWrapper .input:checked + .toggle .star--5,
+.toggleWrapper .input:checked + .toggle .star--6 {
+  opacity: 1;
+  transform: translateX(0);
+}
+.toggleWrapper .input:focus-visible + .toggle {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
 /* Títulos de seção */
 .section {
   padding: 72px 0;

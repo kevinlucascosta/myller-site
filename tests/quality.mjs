@@ -14,6 +14,9 @@ const productView = await readFile('js/modules/product-view.js', 'utf8');
 const products = await readFile('js/data/products.js', 'utf8');
 const theme = await readFile('css/themes.css', 'utf8');
 const animations = await readFile('css/animations.css', 'utf8');
+const themeModule = await readFile('js/modules/theme.js', 'utf8');
+const components = await readFile('css/components.css', 'utf8');
+const sections = await readFile('css/sections.css', 'utf8');
 
 for (const path of [
   'js/config.js',
@@ -70,27 +73,22 @@ assert.match(
   /width="600" height="800" loading="lazy" decoding="async"/,
   'imagens devem reservar proporção e decodificar de forma assíncrona',
 );
-assert.match(
-  main,
-  /bar\.addEventListener\('mouseenter'/,
-  'topbar deve pausar ao receber interação',
-);
-assert.match(
-  html,
-  /id="topbarToggle"[^>]+aria-pressed="false"/,
-  'topbar deve ter controle acessível de pausa',
-);
-assert.match(
-  main,
-  /toggle\.setAttribute\('aria-pressed'/,
-  'topbar deve atualizar o estado de pausa',
-);
+assert.doesNotMatch(html, /topbar|topbar__|Pausar/, 'faixa promocional deve ser removida');
+assert.doesNotMatch(main, /topbar|topbar__/, 'lógica exclusiva da faixa deve ser removida');
+assert.doesNotMatch(sections, /\.topbar/, 'estilos exclusivos da faixa devem ser removidos');
 assert.match(
   await readFile('js/modules/newsletter.js', 'utf8'),
   /if \(!openWindow\(/,
   'newsletter deve detectar bloqueio do WhatsApp',
 );
 assert.match(html, /css\/themes\.css/, 'tema deve ser carregado');
+assert.match(themeModule, /role="switch"/, 'alternador de tema deve expor semântica de switch');
+assert.match(
+  themeModule,
+  /toggle\.checked = theme === 'dark'/,
+  'switch deve acompanhar o tema atual',
+);
+assert.match(components, /\.input:focus-visible \+ \.toggle/, 'switch deve ter foco visível');
 assert.match(html, /css\/animations\.css/, 'animações devem ser carregadas');
 assert.match(main, /window\.__myllerReady\s*=\s*true/, 'bootstrap deve sinalizar prontidão');
 const overlays = await readFile('js/modules/overlays.js', 'utf8');
