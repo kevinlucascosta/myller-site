@@ -1,0 +1,62 @@
+# Checklist de QA — MYLLER
+
+## Matriz de visualização
+
+Executar em 360×844, 768×1024, 1024×768 e 1440×900:
+
+- [ ] sem rolagem horizontal involuntária;
+- [ ] hero e CTA não cortados;
+- [ ] headings e textos sem overflow;
+- [ ] imagens preservam proporção e têm dimensões reservadas;
+- [ ] menu mobile abre, fecha e devolve foco;
+- [ ] drawers/modal não deixam o fundo interativo;
+- [ ] layout permanece utilizável em zoom de 200%.
+
+## Fluxos funcionais
+
+- [ ] abrir produto pelo nome e pelo CTA;
+- [ ] selecionar tamanho obrigatório;
+- [ ] impedir adição sem tamanho com mensagem acessível;
+- [ ] adicionar item, alterar quantidade, remover item e recalcular total;
+- [ ] recarregar e confirmar persistência da sacola;
+- [ ] filtrar cada categoria e verificar estado vazio;
+- [ ] carrossel funciona por botão, teclado e toque;
+- [ ] links do WhatsApp usam configuração única e mensagem codificada;
+- [ ] newsletter valida e-mail, trata sucesso real e exibe erro de endpoint;
+- [ ] política de trocas navega para destino real;
+- [ ] voltar ao topo e scrollspy atualizam foco/estado corretamente.
+
+## Acessibilidade
+
+- [ ] skip link funciona;
+- [ ] toda ação tem nome acessível;
+- [ ] foco visível em claro e escuro;
+- [ ] Escape fecha camadas;
+- [ ] foco não entra em conteúdo com `inert`;
+- [ ] `aria-expanded`, `aria-hidden`, `aria-pressed` e live regions refletem o estado;
+- [ ] orientação de tamanho usa `status`; erros usam `alert`;
+- [ ] radios têm `fieldset`/`legend` sem role redundante;
+- [ ] conteúdo permanece visível sem JavaScript;
+- [ ] contraste atende WCAG 2.2 AA.
+
+## Tema e movimento
+
+- [ ] preferência do sistema é respeitada na primeira visita;
+- [ ] escolha manual persiste;
+- [ ] botão alterna rótulo, `aria-pressed` e `theme-color`;
+- [ ] cards, drawer, modal, filtros, newsletter, footer e mapa têm contraste nos dois temas;
+- [ ] texto progressivo mantém texto completo para leitores de tela;
+- [ ] `prefers-reduced-motion` desativa reveal, 3D, blobs e rolagem suave;
+- [ ] animações usam somente `transform`/`opacity` quando possível;
+- [ ] efeitos não degradam scroll em celular intermediário.
+
+## Gates automatizados
+
+- [ ] `node scripts/audit-source.mjs index.html` sem falhas;
+- [ ] Prettier sem diferenças;
+- [ ] ESLint sem erros;
+- [ ] Stylelint sem erros;
+- [ ] validador W3C sem erros;
+- [ ] Lighthouse mobile ≥ 90 em Performance, Acessibilidade, Boas Práticas e SEO;
+- [ ] console sem erros;
+- [ ] nenhum placeholder ou segredo no build final.
