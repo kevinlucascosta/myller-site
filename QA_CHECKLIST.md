@@ -4,6 +4,8 @@
 
 Em 2026-12-10, o servidor local iniciou em `http://127.0.0.1:4173/index.html` sem erro. O navegador Brave, porém, não conseguiu abrir o socket local e retornou `ERR_CONNECTION_TIMED_OUT`. O W3C Validator oficial foi executado por HTTP e retornou 0 erros e 0 avisos; a validação visual, Lighthouse e console continuam pendentes neste ambiente.
 
+Em uma inspeção manual posterior no Brave, a página local renderizou com imagens e controles, o alternador mudou o tema e atualizou seu rótulo acessível, o menu compacto abriu e fechou com Escape, e o modal de produto abriu e fechou com Escape. Foram observadas uma janela maximizada e uma janela compacta; as dimensões CSS exatas não foram aferidas, portanto a matriz abaixo permanece pendente.
+
 ## Matriz de visualização
 
 Executar em 360×844, 768×1024, 1024×768 e 1440×900:
