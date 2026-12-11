@@ -1,5 +1,6 @@
 /* ---------- 2. BASE ---------- */
 *,*::before,*::after{box-sizing:border-box}
+.svg-sprite{position:absolute}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);

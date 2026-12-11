@@ -160,6 +160,7 @@
 .footer h3{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#fff;margin-bottom:16px;font-weight:600}
 .footer li{margin-bottom:2px}
 .footer li a{display:inline-flex;align-items:center;gap:10px;min-height:36px}
+.footer__shipping{display:inline-flex;min-height:36px;align-items:center}
 .footer .cols-2{columns:2;column-gap:20px}
 .footer .cols-2 li{break-inside:avoid}
 @media(hover:hover){.footer a:hover{color:var(--blue-200)}}

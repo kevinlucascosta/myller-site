@@ -31,6 +31,7 @@
 .cart-item__name{font-family:var(--serif);font-weight:600;font-size:1.15rem;line-height:1.15}
 .cart-item__meta{font-size:.8rem;color:var(--muted);margin:2px 0 4px}
 .cart-item__price{font-weight:600;color:var(--blue);font-size:.95rem}
+.cart-item__price-note{font-weight:400;color:var(--muted);font-size:.78rem}
 .cart-item .qty{margin-top:8px}
 .remove{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--muted);transition:background-color .4s var(--ease),color .4s var(--ease)}
 @media(hover:hover){.remove:hover{background:var(--gray);color:#b3261e}}

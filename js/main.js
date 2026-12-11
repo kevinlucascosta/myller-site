@@ -426,7 +426,7 @@ function renderCart() {
       <div>
         <p class="cart-item__name">${esc(p.name)}</p>
         <p class="cart-item__meta">Tamanho: ${esc(i.size)}</p>
-        <p class="cart-item__price">${BRL(p.pricePix * i.qty)} <span style="font-weight:400;color:var(--muted);font-size:.78rem">no Pix</span></p>
+        <p class="cart-item__price">${BRL(p.pricePix * i.qty)} <span class="cart-item__price-note">no Pix</span></p>
         <div class="qty" role="group" aria-label="Quantidade de ${esc(p.name)}, tamanho ${esc(i.size)}">
           <button type="button" data-cart="minus" aria-label="Diminuir quantidade" ${i.qty <= 1 ? 'disabled' : ''}>−</button>
           <output>${i.qty}</output>
