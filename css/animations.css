@@ -24,8 +24,20 @@
 
 .progressive-visual__word.is-on { opacity: 1; }
 
+.hero__map-inner {
+  transform: perspective(1000px) rotateX(calc(var(--scroll-depth, 0) * -2deg));
+  transform-origin: center center;
+}
+
+.about__frame {
+  transform: perspective(1000px) rotateY(calc(var(--scroll-depth, 0) * 2deg));
+  transform-origin: center center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reading-progress { display: none; }
   .progressive-visual__word,
   .progressive-visual__word.is-on { opacity: 1; transition: none; }
+  .hero__map-inner,
+  .about__frame { transform: none; }
 }

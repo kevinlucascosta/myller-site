@@ -36,6 +36,8 @@ function enhanceText(element) {
 
 function updateProgress(bar, entries) {
   const viewport = window.innerHeight;
+  const depth = reduceMotion.matches ? 0 : clamp(window.scrollY / Math.max(viewport * 1.2, 1), 0, 1);
+  document.documentElement.style.setProperty('--scroll-depth', depth.toFixed(3));
   entries.forEach((visual) => {
     const rect = visual.parentElement.getBoundingClientRect();
     const start = viewport * .9;
