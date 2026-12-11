@@ -46,6 +46,7 @@ assert.equal((products.match(/id:\s*['"]/g) ?? []).length, 6, 'catálogo esperad
 assert.match(theme, /--night:\s*#111820/, 'paleta deve manter o detalhe azul-preto');
 assert.match(await readFile('css/tokens.css', 'utf8'), /--on-brand:\s*#FFFFFF/, 'texto sobre marca deve usar token');
 assert.match(animations, /prefers-reduced-motion/, 'animações devem ter fallback');
+assert.equal((html.match(/"@type":"Product"/g) ?? []).length, 6, 'Schema deve listar seis produtos');
 assert.doesNotMatch(html, /wa\.me\//, 'URLs do WhatsApp devem ficar centralizadas no JavaScript');
 assert.doesNotMatch(main, /role="radiogroup"/, 'fieldset de tamanhos não deve duplicar a semântica de radio');
 
