@@ -2,27 +2,27 @@
 
 ## Estado do projeto
 
-O repositório começa com o HTML original preservado no commit `74963bd`. A análise técnica da Fase 1 está em [ANALISE.md](ANALISE.md). A refatoração ainda não foi aplicada.
+O repositório começa com o HTML original preservado no commit `74963bd`. A análise técnica da Fase 1 está em [ANALISE.md](ANALISE.md). A versão atual já está modularizada na branch `feat/animacoes`, com tema escuro, animações progressivas, efeitos 3D sutis e testes estruturais.
 
 ## Objetivo
 
 Evoluir a vitrine MYLLER mantendo a identidade visual, o fluxo de compra pelo WhatsApp, a sacola persistida e a acessibilidade existente, enquanto o código é separado em módulos testáveis. O plano inclui tema escuro, SEO/social metadata, imagens reais, animações de rolagem progressivas e efeitos 3D sutis com fallback e `prefers-reduced-motion`.
 
-## Como executar o estado atual
+## Como executar
 
 O baseline é um documento HTML sem dependências obrigatórias. Sirva a pasta por HTTP para evitar limitações de `file://`:
 
 ```powershell
-npx serve .
+node scripts/serve-local.mjs . 4173
 ```
 
-Depois, abra a URL local informada pelo servidor. A versão refatorada manterá uma opção equivalente sem exigir framework.
+Depois, abra `http://127.0.0.1:4173/` no navegador. O servidor é apenas para desenvolvimento e não exige framework ou dependências de runtime.
 
 ## Paleta
 
 O azul de marca `#275A85` permanece preservado. Para detalhes escuros foi adotado um único azul-preto, `#111820` (`--night`), usado com moderação em tipografia de apoio, ícones e divisórias.
 
-## Estrutura planejada
+## Estrutura atual
 
 ```text
 index.html
@@ -54,7 +54,11 @@ Antes da publicação, confirmar cidade/endereço, destino real da newsletter, U
 
 ## Cadastro de produtos
 
-Na versão modular, cada produto será cadastrado em `js/data/products.js` com identificador estável, nome, categoria, descrição, tamanhos, preço Pix, preço normal, imagem principal, variantes responsivas e texto alternativo. Um validador deverá rejeitar IDs duplicados, preços inválidos, tamanhos vazios e imagens ausentes.
+Cada produto é cadastrado em `js/data/products.js` com identificador estável, nome, categoria, descrição, tamanhos, preço Pix, preço normal, imagem principal, variantes responsivas e texto alternativo. O teste estrutural valida a quantidade e a presença das imagens do catálogo.
+
+## Publicação
+
+Publique a pasta inteira em qualquer hospedagem estática que sirva `index.html` por HTTPS. Antes do deploy, revise `js/config.js`, confirme os dados em `CONTENT_INPUTS.md`, execute `node tests/quality.mjs` e faça a validação visual/funcional descrita em `QA_CHECKLIST.md`. Não inclua arquivos de ambiente, credenciais ou artefatos de desenvolvimento.
 
 ## Verificação prevista
 
@@ -62,7 +66,7 @@ A entrega final deverá documentar lint, validação HTML, testes de comportamen
 
 ## Ferramentas de qualidade
 
-As configurações mínimas de Prettier, ESLint flat config e Stylelint já estão versionadas. As dependências serão adicionadas quando a estrutura modular for implementada, evitando introduzir um gerenciador ou dependências no baseline original.
+As configurações mínimas de Prettier, ESLint flat config e Stylelint já estão versionadas. As ferramentas não estão instaladas neste ambiente; por isso, os gates de lint, Lighthouse e W3C continuam pendentes de execução em um ambiente de QA com essas dependências.
 
 O teste estrutural sem dependências externas pode ser executado com:
 
