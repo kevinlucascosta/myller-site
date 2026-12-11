@@ -22,10 +22,10 @@ Tag de release: ainda não criada.
 
 - QA visual/funcional completo em todos os viewports, temas e movimento reduzido não foi concluído.
 - A última auditoria Lighthouse local marcou 75/100/81/100 (Performance/Acessibilidade/Boas práticas/SEO); não é gate desta entrega conforme orientação da proprietária.
-- Git remoto e serviço de hospedagem ainda não configurados.
+- Projeto Vercel conectado ao repositório; o deploy de produção está configurado para `main`.
 
 O último Lighthouse local usou HTTP e registrou cinco requisições inseguras. A proprietária dispensou a otimização Lighthouse como requisito para esta publicação.
 
 ## Próximos passos de publicação
 
-O checkout não tem `git remote` configurado e não foi encontrado um repositório MYLLER na conta GitHub conectada. Definir/criar o repositório de destino, enviar a branch e escolher o serviço de hospedagem para o deploy HTTPS. Os dados descritos em `CONTENT_INPUTS.md` não bloqueiam estes passos.
+O código está no repositório GitHub `kevinlucascosta/myller-site` e o domínio padrão `myller-site.vercel.app` está atribuído ao deploy Vercel. Os dados descritos em `CONTENT_INPUTS.md` não bloqueiam esta entrega.

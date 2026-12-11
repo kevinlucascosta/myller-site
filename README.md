@@ -59,7 +59,7 @@ Cada produto é cadastrado em `js/data/products.js` com identificador estável, 
 
 ## Publicação
 
-O workflow em `.github/workflows/deploy-pages.yml` executa `npm run qa` e publica `index.html`, `css/`, `js/` e `assets/` no GitHub Pages quando há push para `main`. Não inclua arquivos de ambiente, credenciais ou artefatos de desenvolvimento.
+O projeto Vercel `myller-site` está conectado a este repositório e publica a branch `main` automaticamente. Não inclua arquivos de ambiente, credenciais ou artefatos de desenvolvimento.
 
 ## Verificação prevista
 
