@@ -484,7 +484,8 @@ $('#cartBtn').addEventListener('click', () => openLayer($('#cartLayer')));
         show('Cadastro confirmado! Você vai receber nossas novidades em primeira mão.', 'success');
       } else {
         const message = `Olá! Quero receber novidades da MYLLER. Meu e-mail é ${email}.`;
-        window.open(waLink(message), '_blank', 'noopener,noreferrer');
+        const popup = window.open(waLink(message), '_blank', 'noopener,noreferrer');
+        if (!popup) throw new Error('newsletter WhatsApp window blocked');
         show('Abrimos o WhatsApp para confirmar seu cadastro.', 'success');
       }
       form.reset();
