@@ -7,6 +7,7 @@ const { waLink } = await import('../js/modules/whatsapp.js');
 
 const html = await readFile('index.html', 'utf8');
 const main = await readFile('js/main.js', 'utf8');
+const productView = await readFile('js/modules/product-view.js', 'utf8');
 const products = await readFile('js/data/products.js', 'utf8');
 const theme = await readFile('css/themes.css', 'utf8');
 const animations = await readFile('css/animations.css', 'utf8');
@@ -19,6 +20,7 @@ for (const path of [
   'js/modules/scroll-effects.js',
   'js/modules/storage.js',
   'js/modules/whatsapp.js',
+  'js/modules/product-view.js',
   'css/tokens.css',
   'css/base.css',
   'css/components.css',
@@ -58,7 +60,7 @@ assert.match(
   'WhatsApp deve ser importado',
 );
 assert.match(
-  main,
+  productView,
   /width="600" height="800" loading="lazy" decoding="async"/,
   'imagens devem reservar proporção e decodificar de forma assíncrona',
 );

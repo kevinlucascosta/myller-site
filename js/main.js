@@ -2,6 +2,7 @@ import { CONFIG } from './config.js';
 import { FILTERS, PRODUCTS } from './data/products.js';
 import { store } from './modules/storage.js';
 import { waLink } from './modules/whatsapp.js';
+import { createProductView } from './modules/product-view.js';
 
 /* =========================================================
    MYLLER — script
@@ -24,10 +25,7 @@ import { waLink } from './modules/whatsapp.js';
     );
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const isReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const discountPct = (p) =>
-    p.priceNormal && p.priceNormal > p.pricePix
-      ? Math.round((1 - p.pricePix / p.priceNormal) * 100)
-      : 0;
+  const productView = createProductView({ formatCurrency: BRL, escape: esc });
 
   /* Toast */
   let toastTimer;
@@ -234,52 +232,14 @@ import { waLink } from './modules/whatsapp.js';
   );
 
   /* ---------- 6. PRODUTOS ---------- */
-  function priceHTML(p) {
-    const off = discountPct(p);
-    if (off) {
-      return (
-        `<div class="price"><del class="price__old"><span class="sr-only">Preço normal </span>${BRL(p.priceNormal)}</del>` +
-        `<span class="price__pix"><span class="sr-only">Preço no Pix </span>${BRL(p.pricePix)}</span>` +
-        `<span class="badge-off">${off}% OFF no Pix</span></div>`
-      );
-    }
-    return `<div class="price"><span class="price__pix">${BRL(p.pricePix)}</span><span class="price__tag">no Pix</span></div>`;
-  }
-  function mediaHTML(p, i = 0, big = false) {
-    if (p.image)
-      return `<img class="zoom" src="${esc(p.localImage || p.image)}"${p.srcset ? ` srcset="${esc(p.srcset)}" sizes="(min-width: 1024px) 25vw, (min-width: 700px) 33vw, 72vw"` : ''} alt="${esc(p.name)}" width="600" height="800" loading="lazy" decoding="async">`;
-    return (
-      `<div class="zoom ph ph--${(i % 3) + 1}${big ? ' ph--lg' : ''}" role="img" aria-label="${esc(p.name)}">` +
-      `<svg class="ico" aria-hidden="true"><use href="#i-hanger"/></svg><span class="ph__name">${esc(p.name)}</span></div>`
-    );
-  }
-  function cardHTML(p, i, variant) {
-    const cls = variant ? ` card--${variant}` : '';
-    let badge = '';
-    if (variant === 'feature' || variant === 'row')
-      badge = '<span class="badge-launch">Lançamento</span>';
-    else if (variant === 'drop')
-      badge = '<span class="badge-launch badge-launch--soft">New drop</span>';
-    return `<div class="card-wrap reveal" style="--d:${Math.min(i, 6) * 100}ms">
-    <article class="card${cls}">
-      <div class="card__media">${mediaHTML(p, i)}${badge}</div>
-      <div class="card__body">
-        <p class="card__cat">${esc(p.category)}</p>
-        <h3 class="card__name"><button type="button" class="card__open" data-open="${esc(p.id)}">${esc(p.name)}</button></h3>
-        <p class="card__desc">${esc(p.description || '')}</p>
-        ${priceHTML(p)}
-        <button type="button" class="btn btn--primary btn--sm card__add" data-quick="${esc(p.id)}">Escolher tamanho</button>
-      </div>
-    </article></div>`;
-  }
   function renderDrop() {
     const list = PRODUCTS.filter((p) => p.section === 'drop');
-    $('#dropTrack').innerHTML = list.map((p, i) => cardHTML(p, i, 'drop')).join('');
+    $('#dropTrack').innerHTML = list.map((p, i) => productView.card(p, i, 'drop')).join('');
   }
   function renderCollection() {
     const list = PRODUCTS.filter((p) => p.section === 'colecao');
     $('#colGrid').innerHTML = list
-      .map((p, i) => cardHTML(p, i, i === 0 ? 'feature' : 'row'))
+      .map((p, i) => productView.card(p, i, i === 0 ? 'feature' : 'row'))
       .join('');
   }
 
@@ -330,7 +290,7 @@ import { waLink } from './modules/whatsapp.js';
       <a class="btn btn--primary" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>Avise-me pelo WhatsApp</a></div>`;
       $('#resultsInfo').textContent = 'Nenhuma peça nesta categoria por enquanto.';
     } else {
-      grid.innerHTML = list.map((p, i) => cardHTML(p, i, '')).join('');
+      grid.innerHTML = list.map((p, i) => productView.card(p, i)).join('');
       $('#resultsInfo').textContent =
         `${list.length} ${list.length === 1 ? 'peça' : 'peças'} em ${currentFilter === 'Todos' ? 'todas as categorias' : currentFilter}`;
     }
@@ -418,11 +378,11 @@ import { waLink } from './modules/whatsapp.js';
     modal.size = null;
     modal.qty = 1;
     qvContent.innerHTML = `
-    <div class="qv__media">${mediaHTML(p, PRODUCTS.indexOf(p), true)}</div>
+    <div class="qv__media">${productView.media(p, PRODUCTS.indexOf(p), true)}</div>
     <div class="qv__info">
       <p class="card__cat">${esc(p.category)}</p>
       <h2 class="qv__title" id="qvTitle">${esc(p.name)}</h2>
-      ${priceHTML(p)}
+      ${productView.price(p)}
       <p class="qv__desc">${esc(p.description || '')}</p>
       <fieldset>
         <legend>Tamanho</legend>
@@ -519,11 +479,6 @@ import { waLink } from './modules/whatsapp.js';
     badge.classList.add('bump');
     toast('Peça adicionada à sacola');
   }
-  function thumbHTML(p) {
-    if (p.image)
-      return `<img class="zoom" src="${esc(p.image)}" alt="${esc(p.name)}" width="600" height="800" loading="lazy" decoding="async">`;
-    return `<div class="ph ph--mini" role="img" aria-label="${esc(p.name)}"><svg class="ico" aria-hidden="true"><use href="#i-hanger"/></svg></div>`;
-  }
   function renderCart() {
     const count = cartCount();
     const btn = $('#cartBtn');
@@ -551,7 +506,7 @@ import { waLink } from './modules/whatsapp.js';
         .map((i) => {
           const p = byId(i.id);
           return `<li class="cart-item" data-id="${esc(i.id)}" data-size="${esc(i.size)}">
-      <div class="cart-item__thumb">${thumbHTML(p)}</div>
+      <div class="cart-item__thumb">${productView.cartThumbnail(p)}</div>
       <div>
         <p class="cart-item__name">${esc(p.name)}</p>
         <p class="cart-item__meta">Tamanho: ${esc(i.size)}</p>
