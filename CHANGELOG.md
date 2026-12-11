@@ -43,6 +43,7 @@ Nota: a validação visual, Lighthouse e W3C continuam pendentes por dependerem 
 - Adicionado `html-validate` como gate local complementar ao validador W3C.
 - Consolidado o comando `npm run qa` para executar testes, formatação, lint e auditoria em sequência.
 - Verificadas as dependências de desenvolvimento com `npm audit --audit-level=high` sem vulnerabilidades.
+- Adicionado `RELEASE_READINESS.md` com evidências dos gates aprovados e pendências externas.
 
 ### Documentação e baseline
 

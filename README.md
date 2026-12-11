@@ -80,3 +80,4 @@ npm run qa
 
 `npm run lint` inclui ESLint, Stylelint e uma validação HTML local. Essa última complementa, mas não substitui, o validador W3C oficial.
 `npm run qa` executa todos os gates automatizados em sequência.
+O estado de publicação e as evidências de cada gate estão em [RELEASE_READINESS.md](RELEASE_READINESS.md).
