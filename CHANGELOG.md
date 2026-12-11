@@ -24,6 +24,13 @@
 - Link de trocas e devoluções passou a encaminhar consulta pelo WhatsApp.
 - Endereço incompleto foi removido até confirmação da cidade.
 
+### Estrutura modular
+
+- Extraídos dados de produtos para `js/data/products.js`.
+- Extraída configuração pública para `js/config.js`.
+- Extraída a aplicação principal para `js/main.js`.
+- Dividido o CSS em tokens, base, componentes, seções, overlays, elementos flutuantes e animações.
+
 ### Documentação e baseline
 
 - Preservado o HTML original da vitrine MYLLER no commit inicial.
