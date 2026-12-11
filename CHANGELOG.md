@@ -16,6 +16,14 @@
 - Adicionada profundidade 3D sutil no mapa do hero e na moldura “Sobre”.
 - Todos os efeitos são neutralizados por `prefers-reduced-motion`.
 
+### Correções funcionais e SEO
+
+- Adicionados canonical, Open Graph, Twitter Card e JSON-LD `ClothingStore`.
+- Substituídos placeholders de produto por seis fontes de imagem verificadas no catálogo público.
+- Newsletter deixou de simular persistência local; usa endpoint configurável ou encaminhamento explícito pelo WhatsApp.
+- Link de trocas e devoluções passou a encaminhar consulta pelo WhatsApp.
+- Endereço incompleto foi removido até confirmação da cidade.
+
 ### Documentação e baseline
 
 - Preservado o HTML original da vitrine MYLLER no commit inicial.
