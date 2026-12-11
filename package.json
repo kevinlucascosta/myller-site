@@ -8,7 +8,8 @@
     "lint:js": "eslint js scripts",
     "lint:css": "stylelint \"css/**/*.css\"",
     "lint:html": "html-validate index.html",
-    "lint": "npm run lint:js && npm run lint:css && npm run lint:html"
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "qa": "npm test && npm run format:check && npm run lint && node scripts/audit-source.mjs index.html"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",

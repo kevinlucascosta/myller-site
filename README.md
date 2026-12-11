@@ -66,7 +66,7 @@ A entrega final deverá documentar lint, validação HTML, testes de comportamen
 
 ## Ferramentas de qualidade
 
-As configurações mínimas de Prettier, ESLint flat config e Stylelint já estão versionadas. As ferramentas não estão instaladas neste ambiente; por isso, os gates de lint, Lighthouse e W3C continuam pendentes de execução em um ambiente de QA com essas dependências.
+As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. Os gates de Lighthouse e W3C continuam pendentes de execução em um ambiente de QA com acesso ao navegador.
 
 O teste estrutural sem dependências externas pode ser executado com:
 
@@ -75,6 +75,8 @@ npm install
 npm test
 npm run format:check
 npm run lint
+npm run qa
 ```
 
 `npm run lint` inclui ESLint, Stylelint e uma validação HTML local. Essa última complementa, mas não substitui, o validador W3C oficial.
+`npm run qa` executa todos os gates automatizados em sequência.
