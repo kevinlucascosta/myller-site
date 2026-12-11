@@ -36,6 +36,7 @@
 - Adicionadas dimensões reservadas e `decoding="async"` às imagens, redução de blur em telas pequenas e pausa do topbar ao passar o mouse ou receber foco.
 - Extraídos os adaptadores de storage seguro e construção de links do WhatsApp para módulos independentes.
 - Adicionado Schema.org `ItemList` com seis entidades `Product`, preços Pix e imagens correspondentes ao catálogo.
+- Adicionado controle de pausa/retomada acessível para as mensagens rotativas do topbar.
 
 ### Documentação e baseline
 

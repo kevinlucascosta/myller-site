@@ -503,12 +503,13 @@ function observeReveals(root) {
 /* ---------- 12. EXTRAS ---------- */
 /* Top bar: no mobile, se o texto não couber, alterna as duas frases com fade a cada 4s */
 (function topbar() {
-  const bar = $('#topbar'), inner = $('#topbarMsg');
+  const bar = $('#topbar'), inner = $('#topbarMsg'), toggle = $('#topbarToggle');
   const spans = $$('span:not(.topbar__sep)', inner);
-  let timer = null, idx = 0;
+  let timer = null, idx = 0, paused = false;
   function stop() { clearInterval(timer); timer = null; }
   function start() {
     stop();
+    if (paused) return;
     timer = setInterval(() => {
       spans[idx].classList.remove('is-on');
       idx = (idx + 1) % spans.length;
@@ -520,7 +521,7 @@ function observeReveals(root) {
     inner.classList.remove('is-rotating', 'is-wrap');
     spans.forEach((s, i) => s.classList.toggle('is-on', i === 0));
     idx = 0;
-    const avail = bar.clientWidth - 32;
+    const avail = bar.clientWidth - (toggle ? toggle.offsetWidth : 0) - 48;
     if (inner.scrollWidth <= avail) return;               // cabe: mostra tudo
     if (isReduced()) { inner.classList.add('is-wrap'); return; }
     inner.classList.add('is-rotating');
@@ -528,7 +529,13 @@ function observeReveals(root) {
   }
   layout();
   const pause = () => stop();
-  const resume = () => { if (inner.classList.contains('is-rotating') && !isReduced()) start(); };
+  const resume = () => { if (!paused && inner.classList.contains('is-rotating') && !isReduced()) start(); };
+  toggle?.addEventListener('click', () => {
+    paused = !paused;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Retomar' : 'Pausar';
+    if (paused) stop(); else resume();
+  });
   bar.addEventListener('mouseenter', pause);
   bar.addEventListener('mouseleave', resume);
   bar.addEventListener('focusin', pause);

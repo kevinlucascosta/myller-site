@@ -39,6 +39,8 @@ assert.match(main, /import\s+\{\s*store\s*\}\s+from\s+'\.\/modules\/storage\.js'
 assert.match(main, /import\s+\{\s*waLink\s*\}\s+from\s+'\.\/modules\/whatsapp\.js'/, 'WhatsApp deve ser importado');
 assert.match(main, /width="600" height="800" loading="lazy" decoding="async"/, 'imagens devem reservar proporção e decodificar de forma assíncrona');
 assert.match(main, /bar\.addEventListener\('mouseenter'/, 'topbar deve pausar ao receber interação');
+assert.match(html, /id="topbarToggle"[^>]+aria-pressed="false"/, 'topbar deve ter controle acessível de pausa');
+assert.match(main, /toggle\.setAttribute\('aria-pressed'/, 'topbar deve atualizar o estado de pausa');
 assert.match(main, /const popup = window\.open\(waLink\(message\)/, 'newsletter deve detectar bloqueio do WhatsApp');
 assert.match(html, /css\/themes\.css/, 'tema deve ser carregado');
 assert.match(html, /css\/animations\.css/, 'animações devem ser carregadas');
