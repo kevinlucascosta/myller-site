@@ -2,8 +2,9 @@
 
 ## Estado atual
 
-Branch de trabalho: `feat/animacoes`  
-Tag de release: ainda não criada.
+Branch de produção: `main`
+
+Tag de release: `v1.0.0` será criada no commit desta atualização.
 
 ## Gates aprovados
 
@@ -23,9 +24,12 @@ Tag de release: ainda não criada.
 - QA visual/funcional completo em todos os viewports, temas e movimento reduzido não foi concluído.
 - A última auditoria Lighthouse local marcou 75/100/81/100 (Performance/Acessibilidade/Boas práticas/SEO); não é gate desta entrega conforme orientação da proprietária.
 - Projeto Vercel conectado ao repositório; o deploy de produção está configurado para `main`.
+- Site de produção acessível publicamente sem login: `https://myller-site.vercel.app/`.
+- Console do site publicado: 0 erros e 0 avisos.
+- GitHub Pages desativado; Vercel é o destino de hospedagem escolhido.
 
 O último Lighthouse local usou HTTP e registrou cinco requisições inseguras. A proprietária dispensou a otimização Lighthouse como requisito para esta publicação.
 
-## Próximos passos de publicação
+## Publicação
 
-O código está no repositório GitHub `kevinlucascosta/myller-site` e o domínio padrão `myller-site.vercel.app` está atribuído ao deploy Vercel. Os dados descritos em `CONTENT_INPUTS.md` não bloqueiam esta entrega.
+O código está em [kevinlucascosta/myller-site](https://github.com/kevinlucascosta/myller-site), e o domínio padrão `myller-site.vercel.app` está ligado ao deploy Vercel. O convite para `aureliosousaif-ops` foi enviado e aguarda aceitação. Os dados descritos em `CONTENT_INPUTS.md` não bloqueiam esta entrega.
