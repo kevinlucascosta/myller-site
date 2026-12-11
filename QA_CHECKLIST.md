@@ -61,6 +61,7 @@ Executar em 360×844, 768×1024, 1024×768 e 1440×900:
 - [x] ESLint sem erros;
 - [x] Stylelint sem erros;
 - [x] `html-validate index.html` sem erros (gate local complementar);
+- [x] `npm audit --audit-level=high` sem vulnerabilidades;
 - [ ] validador W3C sem erros;
 - [ ] Lighthouse mobile ≥ 90 em Performance, Acessibilidade, Boas Práticas e SEO;
 - [ ] console sem erros;

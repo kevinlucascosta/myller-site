@@ -42,6 +42,7 @@ Nota: a validação visual, Lighthouse e W3C continuam pendentes por dependerem 
 - Corrigido o estado inicial de overlays para que camadas fechadas sejam `inert` e apenas a camada ativa aceite interação.
 - Adicionado `html-validate` como gate local complementar ao validador W3C.
 - Consolidado o comando `npm run qa` para executar testes, formatação, lint e auditoria em sequência.
+- Verificadas as dependências de desenvolvimento com `npm audit --audit-level=high` sem vulnerabilidades.
 
 ### Documentação e baseline
 
