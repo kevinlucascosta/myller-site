@@ -3,6 +3,14 @@ import { resolve } from 'node:path';
 
 const file = resolve(process.argv[2] ?? 'index.html');
 const source = await readFile(file, 'utf8');
+const root = resolve(file, '..');
+let linkedTheme = '';
+try {
+  linkedTheme = await readFile(resolve(root, 'css/themes.css'), 'utf8');
+} catch {
+  // The check below will report a missing theme implementation.
+}
+const scannedSource = `${source}\n${linkedTheme}`;
 
 const checks = [
   {
@@ -42,7 +50,7 @@ const checks = [
   },
   {
     id: 'semantic-theme',
-    pass: /--surface\s*:|data-theme|prefers-color-scheme/.test(source),
+    pass: /--surface\s*:|data-theme|prefers-color-scheme/.test(scannedSource),
     detail: 'tema usa tokens/estado semântico',
   },
 ];
