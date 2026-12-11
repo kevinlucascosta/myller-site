@@ -2,6 +2,8 @@
 
 ## Evidência da última execução
 
+Em 2026-12-11, com o servidor local ativo, o console do Brave ficou com 0 mensagens após recarga da página. Os viewports responsivos foram configurados com as dimensões CSS exatas 360×844, 768×1024, 1024×768 e 1440×900. No topo/hero, a navegação alternou entre mobile e desktop conforme a largura; texto, CTAs e mapa ficaram dentro da área visível sem overflow horizontal evidente. Esta verificação cobre apenas a dobra inicial; a matriz completa (demais seções, zoom e camadas) e os fluxos abaixo continuam pendentes.
+
 Em 2026-12-10, o servidor local iniciou em `http://127.0.0.1:4173/index.html` sem erro. O navegador Brave, porém, não conseguiu abrir o socket local e retornou `ERR_CONNECTION_TIMED_OUT`. O W3C Validator oficial foi executado por HTTP e retornou 0 erros e 0 avisos; a validação visual, Lighthouse e console continuam pendentes neste ambiente.
 
 Em uma inspeção manual posterior no Brave, a página local renderizou com imagens e controles, o alternador mudou o tema e atualizou seu rótulo acessível, o menu compacto abriu e fechou com Escape, e o modal de produto abriu e fechou com Escape. Foram observadas uma janela maximizada e uma janela compacta; as dimensões CSS exatas não foram aferidas, portanto a matriz abaixo permanece pendente.
@@ -66,5 +68,5 @@ Executar em 360×844, 768×1024, 1024×768 e 1440×900:
 - [x] `npm audit --audit-level=high` sem vulnerabilidades;
 - [x] validador W3C oficial sem erros ou avisos (30 mensagens informativas sobre barras finais em elementos void);
 - [ ] Lighthouse mobile ≥ 90 em Performance, Acessibilidade, Boas Práticas e SEO;
-- [ ] console sem erros;
+- [x] console sem erros na recarga local de 2026-12-11 (0 mensagens; validar novamente após mudanças futuras);
 - [ ] nenhum placeholder ou segredo no build final.
