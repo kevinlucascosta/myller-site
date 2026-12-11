@@ -7,7 +7,7 @@
   text-align:center;
 }
 .btn .ico{width:20px;height:20px}
-.btn--primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(39,90,133,.25)}
+.btn--primary{background:var(--blue);color:var(--on-brand);box-shadow:0 8px 20px rgba(39,90,133,.25)}
 .btn--ghost{border-color:var(--blue);color:var(--blue);background:transparent}
 .btn--light{background:var(--off);color:var(--blue)}
 .btn--sm{min-height:44px;padding:0 18px;font-size:.82rem}
@@ -16,7 +16,7 @@
 @media(hover:hover){
   .btn--primary:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 14px 28px rgba(39,90,133,.32)}
   .btn--ghost:hover{background:var(--blue-50);transform:translateY(-2px)}
-  .btn--light:hover{background:#fff;transform:translateY(-2px)}
+  .btn--light:hover{background:var(--white);transform:translateY(-2px)}
 }
 .btn:active{transform:scale(.98)}
 
@@ -48,10 +48,10 @@
 .ph{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   padding:16px;text-align:center;color:var(--blue);
-  background:radial-gradient(circle at 30% 20%,#fff 0%,transparent 55%),linear-gradient(160deg,var(--blue-50),var(--blue-200));
+  background:radial-gradient(circle at 30% 20%,var(--white) 0%,transparent 55%),linear-gradient(160deg,var(--blue-50),var(--blue-200));
 }
-.ph--2{background:radial-gradient(circle at 70% 15%,#fff 0%,transparent 55%),linear-gradient(200deg,var(--off),var(--blue-200))}
-.ph--3{background:radial-gradient(circle at 40% 80%,#fff 0%,transparent 50%),linear-gradient(140deg,var(--blue-50),#b9cfe3)}
+.ph--2{background:radial-gradient(circle at 70% 15%,var(--white) 0%,transparent 55%),linear-gradient(200deg,var(--off),var(--blue-200))}
+.ph--3{background:radial-gradient(circle at 40% 80%,var(--white) 0%,transparent 50%),linear-gradient(140deg,var(--blue-50),#b9cfe3)}
 .ph .ico{width:46px;height:46px;stroke-width:1.1;opacity:.7}
 .ph__name{font-family:var(--serif);font-weight:600;font-size:1.25rem;line-height:1.15;max-width:90%}
 .ph--lg .ico{width:64px;height:64px}
@@ -64,7 +64,7 @@
 .card-wrap{position:relative}
 .card{
   position:relative;isolation:isolate;display:flex;flex-direction:column;height:100%;
-  background:#fff;border-radius:var(--r);padding:10px;
+  background:var(--white);border-radius:var(--r);padding:10px;
   box-shadow:0 1px 2px rgba(31,42,54,.05),0 6px 12px rgba(31,42,54,.05),0 16px 32px rgba(39,90,133,.07);
   transform:perspective(1000px) translateY(0) rotateX(0) rotateY(0);
   transition:transform .7s var(--ease);
@@ -87,7 +87,7 @@
 .card__add{position:relative;z-index:2;margin-top:auto}
 .card__body .price{margin:2px 0 10px}
 .badge-launch{
-  position:absolute;top:12px;left:12px;z-index:2;background:var(--blue);color:#fff;font-size:.66rem;font-weight:600;
+  position:absolute;top:12px;left:12px;z-index:2;background:var(--blue);color:var(--on-brand);font-size:.66rem;font-weight:600;
   letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(39,90,133,.3);
 }
 .badge-launch--soft{background:rgba(255,255,255,.92);color:var(--blue)}
@@ -109,7 +109,7 @@
 .card--row .card__media{flex:0 0 38%;align-self:flex-start}
 .card--row .card__body{padding:8px 8px 6px 0;justify-content:center}
 .card--row .card__add{margin-top:6px}
-.card--feature{background:linear-gradient(135deg,#fff 0%,var(--blue-50) 100%)}
+.card--feature{background:linear-gradient(135deg,var(--white) 0%,var(--blue-50) 100%)}
 .card--feature .card__desc{display:block}
 .card--feature .card__name{font-size:clamp(1.7rem,6vw,2.9rem)}
 .card--feature .price__pix{font-size:1.6rem}

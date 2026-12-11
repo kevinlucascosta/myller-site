@@ -35,6 +35,7 @@ assert.match(main, /toggleAttribute\('inert'/, 'overlays devem isolar o fundo co
 assert.doesNotMatch(main, /image\s*:\s*["']{2}/, 'catálogo não deve voltar a usar imagens vazias');
 assert.equal((products.match(/id:\s*['"]/g) ?? []).length, 6, 'catálogo esperado deve ter seis produtos');
 assert.match(theme, /--night:\s*#111820/, 'paleta deve manter o detalhe azul-preto');
+assert.match(await readFile('css/tokens.css', 'utf8'), /--on-brand:\s*#FFFFFF/, 'texto sobre marca deve usar token');
 assert.match(animations, /prefers-reduced-motion/, 'animações devem ter fallback');
 assert.doesNotMatch(html, /wa\.me\//, 'URLs do WhatsApp devem ficar centralizadas no JavaScript');
 assert.doesNotMatch(main, /role="radiogroup"/, 'fieldset de tamanhos não deve duplicar a semântica de radio');

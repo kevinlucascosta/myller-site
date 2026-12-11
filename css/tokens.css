@@ -2,7 +2,10 @@
 :root{
   --blue:#275A85;
   --blue-dark:#1D4768;
-  --white:#FFFFFF;
+  --surface-base:#FFFFFF;
+  --on-brand:#FFFFFF;
+  --on-dark:#FFFFFF;
+  --white:var(--surface-base);
   --off:#FAF8F5;
   --blue-50:#E8F0F7;
   --blue-200:#C9DAEA;

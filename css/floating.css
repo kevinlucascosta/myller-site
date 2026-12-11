@@ -1,7 +1,7 @@
 /* ---------- 6. FLUTUANTES ---------- */
 .float-stack{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;gap:12px}
 .float-btn{
-  position:relative;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  position:relative;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--on-brand);
   box-shadow:0 6px 16px rgba(0,0,0,.2),0 2px 4px rgba(0,0,0,.12);
   transition:transform .5s var(--ease),box-shadow .5s var(--ease);
   animation:pop .9s var(--ease) backwards;animation-delay:calc(var(--i) * 160ms + 700ms);
@@ -11,7 +11,7 @@
 .float-btn--wa{background:#25D366}
 .float-btn--tt{background:#000}
 .float-btn .tip{
-  position:absolute;right:calc(100% + 12px);top:50%;transform:translate(8px,-50%);background:var(--ink);color:#fff;font-size:.78rem;
+  position:absolute;right:calc(100% + 12px);top:50%;transform:translate(8px,-50%);background:var(--ink);color:var(--on-brand);font-size:.78rem;
   padding:6px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s var(--ease),transform .5s var(--ease);
 }
 @media(hover:hover){
@@ -25,7 +25,7 @@
 
 .to-top{
   position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:48px;height:48px;border-radius:50%;
-  background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(39,90,133,.35);
+  background:var(--blue);color:var(--on-brand);display:grid;place-items:center;box-shadow:0 10px 24px rgba(39,90,133,.35);
   opacity:0;visibility:hidden;transform:translateY(18px);pointer-events:none;
   transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s linear .7s;
 }
