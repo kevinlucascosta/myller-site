@@ -50,10 +50,10 @@ import { waLink } from './modules/whatsapp.js';
   function syncBackgroundInert() {
     const active = layerStack[layerStack.length - 1] || null;
     backgroundNodes.forEach((node) => node.toggleAttribute('inert', Boolean(active)));
-    $$('.layer').forEach((layer) =>
-      layer.toggleAttribute('inert', Boolean(active && layer !== active)),
-    );
+    $$('.layer').forEach((layer) => layer.toggleAttribute('inert', layer !== active));
   }
+
+  syncBackgroundInert();
 
   function lockScroll() {
     if (lockCount++ === 0) {

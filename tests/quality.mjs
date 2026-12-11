@@ -112,6 +112,16 @@ assert.doesNotMatch(
   'fieldset de tamanhos não deve duplicar a semântica de radio',
 );
 assert.equal(
+  (html.match(/class="layer[^>]*\sinert/g) ?? []).length,
+  3,
+  'camadas fechadas devem iniciar inert',
+);
+assert.match(
+  main,
+  /toggleAttribute\('inert', layer !== active\)/,
+  'camada ativa deve ser a única interativa',
+);
+assert.equal(
   store.get('quality-missing-storage', 'fallback'),
   'fallback',
   'storage deve ter fallback',
