@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node tests/quality.mjs",
-    "format:check": "prettier --check index.html css js README.md CHANGELOG.md ANALISE.md REFACTOR_PLAN.md CONTENT_INPUTS.md QA_CHECKLIST.md tests scripts",
+    "format:check": "prettier --check index.html css js tests scripts eslint.config.js package.json",
     "lint:js": "eslint js scripts",
     "lint:css": "stylelint \"css/**/*.css\"",
     "lint:html": "html-validate index.html",

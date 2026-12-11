@@ -1,0 +1,354 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProductSection {
+  DROP
+  COLECAO
+}
+
+enum AdminRole {
+  ADMIN
+  MANAGER
+  OPERATOR
+}
+
+enum OrderStatus {
+  DRAFT
+  AWAITING_SHIPPING
+  PENDING
+  CONFIRMED
+  PAID
+  PICKING
+  SHIPPED
+  DELIVERED
+  CANCELED
+  PAYMENT_REVIEW
+}
+
+enum OrderChannel {
+  WHATSAPP
+  WEB
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  CANCELED
+  EXPIRED
+}
+
+enum PaymentMethod {
+  PIX
+  CARD
+  OTHER
+}
+
+enum InventoryMovementType {
+  IN
+  OUT
+  RESERVE
+  RELEASE
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+}
+
+model Category {
+  id        String    @id @default(uuid()) @db.Uuid
+  name      String    @unique
+  slug      String    @unique
+  sortOrder Int       @default(0) @map("sort_order")
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  products  Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id               String          @id @default(uuid()) @db.Uuid
+  /// Chave estável do frontend atual (ex.: "vestido-lua")
+  externalKey      String          @unique @map("external_key")
+  name             String
+  slug             String          @unique
+  categoryId       String          @map("category_id") @db.Uuid
+  description      String?
+  section          ProductSection
+  pricePixCents    Int             @map("price_pix_cents")
+  priceNormalCents Int?            @map("price_normal_cents")
+  isActive         Boolean         @default(true) @map("is_active")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  category   Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images     ProductImage[]
+  variants   ProductVariant[]
+  orderItems OrderItem[]
+
+  @@index([categoryId])
+  @@index([section])
+  @@map("products")
+}
+
+model ProductImage {
+  id        String   @id @default(uuid()) @db.Uuid
+  productId String   @map("product_id") @db.Uuid
+  url       String
+  localPath String?  @map("local_path")
+  srcset    String?
+  altText   String?  @map("alt_text")
+  position  Int      @default(0)
+  isPrimary Boolean  @default(false) @map("is_primary")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([productId, isPrimary])
+  @@map("product_images")
+}
+
+model Size {
+  id        String           @id @default(uuid()) @db.Uuid
+  label     String           @unique
+  sortOrder Int              @default(0) @map("sort_order")
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+  variants  ProductVariant[]
+
+  @@map("sizes")
+}
+
+model ProductVariant {
+  id        String    @id @default(uuid()) @db.Uuid
+  productId String    @map("product_id") @db.Uuid
+  sizeId    String    @map("size_id") @db.Uuid
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  product            Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size               Size                @relation(fields: [sizeId], references: [id], onDelete: Restrict)
+  inventory          Inventory?
+  orderItems         OrderItem[]
+  inventoryMovements InventoryMovement[]
+
+  @@unique([productId, sizeId])
+  @@index([productId])
+  @@index([sizeId])
+  @@map("product_variants")
+}
+
+model Inventory {
+  id               String   @id @default(uuid()) @db.Uuid
+  variantId        String   @unique @map("variant_id") @db.Uuid
+  quantityOnHand   Int      @default(0) @map("quantity_on_hand")
+  quantityReserved Int      @default(0) @map("quantity_reserved")
+  minStock         Int      @default(0) @map("min_stock")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@map("inventory")
+}
+
+model AdminUser {
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         AdminRole @default(ADMIN)
+  isActive     Boolean   @default(true) @map("is_active")
+  lastLoginAt  DateTime? @map("last_login_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  inventoryMovements InventoryMovement[]
+
+  @@index([role])
+  @@index([isActive])
+  @@map("admin_users")
+}
+
+model Customer {
+  id        String    @id @default(uuid()) @db.Uuid
+  fullName  String    @map("full_name")
+  email     String?   @unique
+  phone     String?
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  addresses Address[]
+  orders    Order[]
+
+  @@index([phone])
+  @@map("customers")
+}
+
+model Address {
+  id            String   @id @default(uuid()) @db.Uuid
+  customerId    String   @map("customer_id") @db.Uuid
+  label         String?
+  recipientName String?  @map("recipient_name")
+  phone         String?
+  cep           String
+  street        String
+  number        String
+  complement    String?
+  district      String
+  city          String
+  state         String
+  country       String   @default("BR")
+  isDefault     Boolean  @default(false) @map("is_default")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  shippingOrders Order[]  @relation("OrderShippingAddress")
+
+  @@index([customerId])
+  @@index([customerId, isDefault])
+  @@map("addresses")
+}
+
+model Order {
+  id                   String         @id @default(uuid()) @db.Uuid
+  code                 String         @unique
+  customerId           String?        @map("customer_id") @db.Uuid
+  status               OrderStatus    @default(PENDING)
+  channel              OrderChannel   @default(WHATSAPP)
+  currency             String         @default("BRL")
+  subtotalCents        Int            @map("subtotal_cents")
+  discountCents        Int            @default(0) @map("discount_cents")
+  /// Null = frete ainda não calculado. 0 = frete grátis.
+  shippingCents        Int?           @map("shipping_cents")
+  /// Null enquanto frete/total não estiverem calculados.
+  totalCents           Int?           @map("total_cents")
+  paymentMethod        PaymentMethod? @map("payment_method")
+  paymentStatus        PaymentStatus  @default(PENDING) @map("payment_status")
+  customerNote         String?        @map("customer_note")
+  adminNote            String?        @map("admin_note")
+  idempotencyKey       String?        @unique @map("idempotency_key")
+
+  /// Snapshot imutável de entrega (não atualizado se o endereço cadastrado mudar).
+  shippingAddressId    String?  @map("shipping_address_id") @db.Uuid
+  shippingRecipientName String? @map("shipping_recipient_name")
+  shippingPhone        String?  @map("shipping_phone")
+  shippingCep          String?  @map("shipping_cep")
+  shippingStreet       String?  @map("shipping_street")
+  shippingNumber       String?  @map("shipping_number")
+  shippingComplement   String?  @map("shipping_complement")
+  shippingDistrict     String?  @map("shipping_district")
+  shippingCity         String?  @map("shipping_city")
+  shippingState        String?  @map("shipping_state")
+  shippingCountry      String?  @default("BR") @map("shipping_country")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  customer           Customer?           @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  shippingAddress    Address?            @relation("OrderShippingAddress", fields: [shippingAddressId], references: [id], onDelete: SetNull)
+  items              OrderItem[]
+  payments           Payment[]
+  inventoryMovements InventoryMovement[]
+
+  @@index([customerId])
+  @@index([shippingAddressId])
+  @@index([status])
+  @@index([paymentStatus])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id                  String   @id @default(uuid()) @db.Uuid
+  orderId             String   @map("order_id") @db.Uuid
+  productId           String?  @map("product_id") @db.Uuid
+  variantId           String?  @map("variant_id") @db.Uuid
+  productNameSnapshot String   @map("product_name_snapshot")
+  skuSnapshot         String?  @map("sku_snapshot")
+  sizeSnapshot        String?  @map("size_snapshot")
+  colorSnapshot       String?  @map("color_snapshot")
+  unitPriceCents      Int      @map("unit_price_cents")
+  quantity            Int
+  lineTotalCents      Int      @map("line_total_cents")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([variantId])
+  @@map("order_items")
+}
+
+model Payment {
+  id             String        @id @default(uuid()) @db.Uuid
+  orderId        String        @map("order_id") @db.Uuid
+  provider       String
+  method         PaymentMethod
+  status         PaymentStatus @default(PENDING)
+  amountCents    Int           @map("amount_cents")
+  externalId     String?       @map("external_id")
+  idempotencyKey String?       @unique @map("idempotency_key")
+  /// Momento da geração da tentativa de pagamento (base do prazo de 10 minutos).
+  generatedAt    DateTime      @default(now()) @map("generated_at")
+  /// Expiração da tentativa: generatedAt + 10 minutos (calculado pela aplicação).
+  expiresAt      DateTime      @map("expires_at")
+  paidAt         DateTime?     @map("paid_at")
+  metadata       Json?
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+
+  order              Order               @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  inventoryMovements InventoryMovement[]
+
+  @@index([orderId])
+  @@index([status])
+  @@index([externalId])
+  @@index([status, expiresAt])
+  @@unique([provider, externalId])
+  @@map("payments")
+}
+
+model InventoryMovement {
+  id                   String                @id @default(uuid()) @db.Uuid
+  variantId            String                @map("variant_id") @db.Uuid
+  orderId              String?               @map("order_id") @db.Uuid
+  paymentId            String?               @map("payment_id") @db.Uuid
+  type                 InventoryMovementType
+  /// Quantidade sempre positiva; semântica definida pelo tipo.
+  quantity             Int
+  /// Obrigatório na camada de serviço para ADJUSTMENT_IN/ADJUSTMENT_OUT.
+  reason               String?
+  createdByAdminUserId String?               @map("created_by_admin_user_id") @db.Uuid
+  idempotencyKey       String?               @unique @map("idempotency_key")
+  createdAt            DateTime              @default(now()) @map("created_at")
+
+  variant        ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+  order          Order?         @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  payment        Payment?       @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+  createdByAdmin AdminUser?     @relation(fields: [createdByAdminUserId], references: [id], onDelete: SetNull)
+
+  @@index([variantId, createdAt])
+  @@index([orderId])
+  @@index([paymentId])
+  @@index([createdByAdminUserId])
+  @@index([type])
+  @@index([createdAt])
+  @@map("inventory_movements")
+}

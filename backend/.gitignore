@@ -1,0 +1,36 @@
+# Dependências
+node_modules/
+
+# Build / saída
+dist/
+build/
+coverage/
+
+# Ambiente e segredos (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Prisma / banco local (artefatos)
+*.db
+*.db-journal
+
+# Temporários
+tmp/
+.temp/
+
+# Prisma generated client
+src/generated/prisma/
