@@ -20,43 +20,43 @@ Há cinco problemas prioritários de confiança/conversão: newsletter que não 
 
 ### Críticos
 
-| ID | Evidência | Problema | Correção proposta |
-|---|---|---|---|
+| ID   | Evidência        | Problema                                                                                                               | Correção proposta                                                                                                                                                                                                                 |
+| ---- | ---------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | C-01 | Linhas 1358–1369 | Newsletter grava e lê apenas `localStorage`, mas informa “Cadastro feito!” como se a loja tivesse recebido o cadastro. | Integrar um endpoint real configurável (Formspree/Brevo/Mailchimp ou fluxo explícito via WhatsApp), tratar estados de sucesso/erro e deixar claro quando estiver em modo de demonstração. Não coletar dados sem destino definido. |
-| C-02 | Linhas 785–786 | O endereço publicado contém `[CIDADE]`. | Solicitar a cidade real antes da publicação; até lá, remover o endereço incompleto ou exibir apenas a informação autorizada. |
+| C-02 | Linhas 785–786   | O endereço publicado contém `[CIDADE]`.                                                                                | Solicitar a cidade real antes da publicação; até lá, remover o endereço incompleto ou exibir apenas a informação autorizada.                                                                                                      |
 
 ### Altos
 
-| ID | Evidência | Problema | Correção proposta |
-|---|---|---|---|
-| A-01 | Linhas 796–797, 1056–1059 | “Trocas e devoluções” aponta para `#` e apenas dispara toast. | Criar uma seção/página de política real, com conteúdo aprovado, link navegável, foco e estado de erro adequados. |
-| A-02 | Linhas 8–17 | Ausentes `og:image`, `og:url`, `canonical` e JSON-LD `ClothingStore`/`Product`. | Adicionar URL canônica configurável, imagem social real derivada da marca, metadados completos e JSON-LD coerente com produtos/preços disponíveis. |
-| A-03 | Linha 1105 e comentário da linha 1118 | O botão “Adicionar à sacola” abre o modal de tamanho e não adiciona diretamente. | Renomear para “Escolher tamanho”/“Ver detalhes”; manter “Adicionar à sacola” apenas na ação que realmente adiciona após seleção. |
-| A-04 | Linhas 396, 443, 447 e várias ocorrências de `#fff` | Overlays e componentes dependem de branco fixo, inviabilizando um tema escuro consistente. | Criar tokens semânticos (`--surface`, `--surface-raised`, `--text`, `--text-on-accent`, `--border`) e revisar contraste de cada componente. |
+| ID   | Evidência                                           | Problema                                                                                   | Correção proposta                                                                                                                                  |
+| ---- | --------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A-01 | Linhas 796–797, 1056–1059                           | “Trocas e devoluções” aponta para `#` e apenas dispara toast.                              | Criar uma seção/página de política real, com conteúdo aprovado, link navegável, foco e estado de erro adequados.                                   |
+| A-02 | Linhas 8–17                                         | Ausentes `og:image`, `og:url`, `canonical` e JSON-LD `ClothingStore`/`Product`.            | Adicionar URL canônica configurável, imagem social real derivada da marca, metadados completos e JSON-LD coerente com produtos/preços disponíveis. |
+| A-03 | Linha 1105 e comentário da linha 1118               | O botão “Adicionar à sacola” abre o modal de tamanho e não adiciona diretamente.           | Renomear para “Escolher tamanho”/“Ver detalhes”; manter “Adicionar à sacola” apenas na ação que realmente adiciona após seleção.                   |
+| A-04 | Linhas 396, 443, 447 e várias ocorrências de `#fff` | Overlays e componentes dependem de branco fixo, inviabilizando um tema escuro consistente. | Criar tokens semânticos (`--surface`, `--surface-raised`, `--text`, `--text-on-accent`, `--border`) e revisar contraste de cada componente.        |
 
 ### Médios
 
-| ID | Evidência | Problema | Correção proposta |
-|---|---|---|---|
-| M-01 | Linhas 548, 617–625, 723, 796, 1097, 1315 | Estilos inline de layout e apresentação estão espalhados pelo HTML/JS. | Mover estilos fixos para classes BEM; preservar apenas variáveis CSS dinâmicas de atraso/estado quando necessário. |
-| M-02 | Linhas 621, 781, 823, 865 e linha 923 | URL/mensagem do WhatsApp aparece repetida no HTML e é reescrita por `data-wa`. | Centralizar número, mensagens e construtor de URL em `js/config.js` e deixar no HTML apenas atributos sem dados duplicados. |
-| M-03 | Próximo às linhas 900–920 | `PRODUCTS` e `FILTERS` estão no script principal. | Mover catálogo para `js/data/products.js` ou JSON validado; separar normalização, filtro e renderização. |
+| ID   | Evidência                                                   | Problema                                                                               | Correção proposta                                                                                                                                |
+| ---- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| M-01 | Linhas 548, 617–625, 723, 796, 1097, 1315                   | Estilos inline de layout e apresentação estão espalhados pelo HTML/JS.                 | Mover estilos fixos para classes BEM; preservar apenas variáveis CSS dinâmicas de atraso/estado quando necessário.                               |
+| M-02 | Linhas 621, 781, 823, 865 e linha 923                       | URL/mensagem do WhatsApp aparece repetida no HTML e é reescrita por `data-wa`.         | Centralizar número, mensagens e construtor de URL em `js/config.js` e deixar no HTML apenas atributos sem dados duplicados.                      |
+| M-03 | Próximo às linhas 900–920                                   | `PRODUCTS` e `FILTERS` estão no script principal.                                      | Mover catálogo para `js/data/products.js` ou JSON validado; separar normalização, filtro e renderização.                                         |
 | M-04 | Abertura/fechamento de overlays e linhas próximas a 970–990 | Há uso de `aria-hidden`, mas não há garantia uniforme de `inert` no conteúdo de fundo. | Aplicar `inert` ao fundo enquanto drawer/modal/menu estiverem abertos, restaurar foco ao gatilho e manter fallback para navegadores sem suporte. |
-| M-05 | Linha 1220 | `role="radiogroup"` é redundante dentro de `<fieldset>` com radios nativos. | Remover o role redundante e manter `fieldset`/`legend` como semântica principal. |
-| M-06 | Linhas 764, 775, 779, 789, 794 | Footer usa vários `h3` sem um heading de seção correspondente. | Ajustar a hierarquia de headings sem alterar o texto de marca; validar com outline e leitor de tela. |
-| M-07 | Linha 617 | O `h1` enfatiza frete/território, não a marca e a categoria de moda feminina. | Ajustar a hierarquia para SEO e clareza, mantendo a mensagem comercial aprovada pela proprietária. |
-| M-08 | Linhas 640–661 | Fills/strokes do mapa SVG estão hard-coded e não acompanham o tema. | Usar `currentColor`/variáveis CSS quando possível e definir variantes de mapa para claro/escuro com contraste AA. |
+| M-05 | Linha 1220                                                  | `role="radiogroup"` é redundante dentro de `<fieldset>` com radios nativos.            | Remover o role redundante e manter `fieldset`/`legend` como semântica principal.                                                                 |
+| M-06 | Linhas 764, 775, 779, 789, 794                              | Footer usa vários `h3` sem um heading de seção correspondente.                         | Ajustar a hierarquia de headings sem alterar o texto de marca; validar com outline e leitor de tela.                                             |
+| M-07 | Linha 617                                                   | O `h1` enfatiza frete/território, não a marca e a categoria de moda feminina.          | Ajustar a hierarquia para SEO e clareza, mantendo a mensagem comercial aprovada pela proprietária.                                               |
+| M-08 | Linhas 640–661                                              | Fills/strokes do mapa SVG estão hard-coded e não acompanham o tema.                    | Usar `currentColor`/variáveis CSS quando possível e definir variantes de mapa para claro/escuro com contraste AA.                                |
 
 ### Baixos / performance
 
-| ID | Evidência | Problema | Correção proposta |
-|---|---|---|---|
-| B-01 | Linhas 260–263 | Blobs com `filter: blur(70px)` e animações infinitas podem custar caro em celulares. | Reduzir área/blur, usar somente transform/opacity, desligar em reduced motion e considerar uma versão estática em dispositivos de baixa capacidade. |
-| B-02 | CSS do footer (aprox. linhas 360–390) | `padding-bottom` grande para evitar botões flutuantes é frágil. | Reservar espaço por layout e safe-area, usando uma variável de altura do dock em vez de um valor mágico. |
-| B-03 | Linhas 21–23 | Google Fonts pode bloquear/atrasar renderização e depender de terceiro. | Manter as fontes solicitadas, mas usar `preconnect`, `font-display`, preload cuidadoso ou self-host após confirmar licenças. |
-| B-04 | Linhas 640–661 | Paths do SVG contêm números com zeros/decimais desnecessários. | Otimizar o SVG com ferramenta segura e validar que o mapa não muda visualmente. |
-| B-05 | Função `mediaHTML` (aprox. linhas 1060–1085) | O catálogo ainda usa placeholders; imagens reais não têm pipeline de responsive images. | Adicionar assets locais WebP/AVIF, `srcset`/`sizes`, dimensões explícitas, `loading` adequado e `decoding="async"`. |
-| B-06 | Linhas 28–32 | Failsafe de 2.500 ms é útil, mas não documentado como contrato de inicialização. | Manter o failsafe, mover a inicialização para módulo e documentar o motivo/limite. |
+| ID   | Evidência                                    | Problema                                                                                | Correção proposta                                                                                                                                   |
+| ---- | -------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B-01 | Linhas 260–263                               | Blobs com `filter: blur(70px)` e animações infinitas podem custar caro em celulares.    | Reduzir área/blur, usar somente transform/opacity, desligar em reduced motion e considerar uma versão estática em dispositivos de baixa capacidade. |
+| B-02 | CSS do footer (aprox. linhas 360–390)        | `padding-bottom` grande para evitar botões flutuantes é frágil.                         | Reservar espaço por layout e safe-area, usando uma variável de altura do dock em vez de um valor mágico.                                            |
+| B-03 | Linhas 21–23                                 | Google Fonts pode bloquear/atrasar renderização e depender de terceiro.                 | Manter as fontes solicitadas, mas usar `preconnect`, `font-display`, preload cuidadoso ou self-host após confirmar licenças.                        |
+| B-04 | Linhas 640–661                               | Paths do SVG contêm números com zeros/decimais desnecessários.                          | Otimizar o SVG com ferramenta segura e validar que o mapa não muda visualmente.                                                                     |
+| B-05 | Função `mediaHTML` (aprox. linhas 1060–1085) | O catálogo ainda usa placeholders; imagens reais não têm pipeline de responsive images. | Adicionar assets locais WebP/AVIF, `srcset`/`sizes`, dimensões explícitas, `loading` adequado e `decoding="async"`.                                 |
+| B-06 | Linhas 28–32                                 | Failsafe de 2.500 ms é útil, mas não documentado como contrato de inicialização.        | Manter o failsafe, mover a inicialização para módulo e documentar o motivo/limite.                                                                  |
 
 ## Outros riscos encontrados
 

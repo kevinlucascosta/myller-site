@@ -1,22 +1,24 @@
 /* ---------- 1. TOKENS ---------- */
-:root{
-  --blue:#275A85;
-  --blue-dark:#1D4768;
-  --surface-base:#FFFFFF;
-  --on-brand:#FFFFFF;
-  --on-dark:#FFFFFF;
-  --white:var(--surface-base);
-  --off:#FAF8F5;
-  --blue-50:#E8F0F7;
-  --blue-200:#C9DAEA;
-  --gray:#F1F2F4;
-  --ink:#1F2A36;
-  --muted:#6B7480;
+:root {
+  --blue: #275a85;
+  --blue-dark: #1d4768;
+  --surface-base: #ffffff;
+  --on-brand: #ffffff;
+  --on-dark: #ffffff;
+  --white: var(--surface-base);
+  --off: #faf8f5;
+  --blue-50: #e8f0f7;
+  --blue-200: #c9daea;
+  --gray: #f1f2f4;
+  --ink: #1f2a36;
+  --muted: #6b7480;
 
-  --serif:'Cormorant Garamond', Georgia, serif;
-  --sans:'Inter', system-ui, sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
 
-  --ease:cubic-bezier(.22,1,.36,1);
-  --r-sm:12px; --r:20px; --r-lg:28px;
-  --pad:20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --r-sm: 12px;
+  --r: 20px;
+  --r-lg: 28px;
+  --pad: 20px;
 }

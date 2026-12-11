@@ -32,7 +32,10 @@ const checks = [
   },
   {
     id: 'newsletter-endpoint',
-    pass: /fetch\s*\(/.test(scannedSource) || /action\s*=/.test(scannedSource) || /waLink\(message/.test(scannedSource),
+    pass:
+      /fetch\s*\(/.test(scannedSource) ||
+      /action\s*=/.test(scannedSource) ||
+      /waLink\(message/.test(scannedSource),
     detail: 'newsletter possui destino HTTP configurado',
   },
   {
@@ -77,7 +80,8 @@ const metrics = {
 };
 
 console.log(`MYLLER source audit: ${file}`);
-for (const check of checks) console.log(`${check.pass ? 'PASS' : 'FAIL'} ${check.id}: ${check.detail}`);
+for (const check of checks)
+  console.log(`${check.pass ? 'PASS' : 'FAIL'} ${check.id}: ${check.detail}`);
 console.log(`metrics: ${JSON.stringify(metrics)}`);
 
 if (checks.some((check) => !check.pass)) process.exitCode = 1;

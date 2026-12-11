@@ -32,34 +32,104 @@ for (const path of [
 }
 
 assert.doesNotMatch(html, /<style\b/i, 'index.html deve carregar CSS externo');
-assert.match(html, /<script type="module" src="js\/main\.js"><\/script>/, 'main.js deve ser carregado como módulo');
-assert.match(main, /import\s+\{\s*CONFIG\s*\}\s+from\s+'\.\/config\.js'/, 'configuração deve ser importada');
-assert.match(main, /import\s+\{\s*FILTERS,\s*PRODUCTS\s*\}\s+from\s+'\.\/data\/products\.js'/, 'catálogo deve ser importado');
-assert.match(main, /import\s+\{\s*store\s*\}\s+from\s+'\.\/modules\/storage\.js'/, 'storage deve ser importado');
-assert.match(main, /import\s+\{\s*waLink\s*\}\s+from\s+'\.\/modules\/whatsapp\.js'/, 'WhatsApp deve ser importado');
-assert.match(main, /width="600" height="800" loading="lazy" decoding="async"/, 'imagens devem reservar proporção e decodificar de forma assíncrona');
-assert.match(main, /bar\.addEventListener\('mouseenter'/, 'topbar deve pausar ao receber interação');
-assert.match(html, /id="topbarToggle"[^>]+aria-pressed="false"/, 'topbar deve ter controle acessível de pausa');
-assert.match(main, /toggle\.setAttribute\('aria-pressed'/, 'topbar deve atualizar o estado de pausa');
-assert.match(main, /const popup = window\.open\(waLink\(message\)/, 'newsletter deve detectar bloqueio do WhatsApp');
+assert.match(
+  html,
+  /<script type="module" src="js\/main\.js"><\/script>/,
+  'main.js deve ser carregado como módulo',
+);
+assert.match(
+  main,
+  /import\s+\{\s*CONFIG\s*\}\s+from\s+'\.\/config\.js'/,
+  'configuração deve ser importada',
+);
+assert.match(
+  main,
+  /import\s+\{\s*FILTERS,\s*PRODUCTS\s*\}\s+from\s+'\.\/data\/products\.js'/,
+  'catálogo deve ser importado',
+);
+assert.match(
+  main,
+  /import\s+\{\s*store\s*\}\s+from\s+'\.\/modules\/storage\.js'/,
+  'storage deve ser importado',
+);
+assert.match(
+  main,
+  /import\s+\{\s*waLink\s*\}\s+from\s+'\.\/modules\/whatsapp\.js'/,
+  'WhatsApp deve ser importado',
+);
+assert.match(
+  main,
+  /width="600" height="800" loading="lazy" decoding="async"/,
+  'imagens devem reservar proporção e decodificar de forma assíncrona',
+);
+assert.match(
+  main,
+  /bar\.addEventListener\('mouseenter'/,
+  'topbar deve pausar ao receber interação',
+);
+assert.match(
+  html,
+  /id="topbarToggle"[^>]+aria-pressed="false"/,
+  'topbar deve ter controle acessível de pausa',
+);
+assert.match(
+  main,
+  /toggle\.setAttribute\('aria-pressed'/,
+  'topbar deve atualizar o estado de pausa',
+);
+assert.match(
+  main,
+  /const popup = window\.open\(waLink\(message\)/,
+  'newsletter deve detectar bloqueio do WhatsApp',
+);
 assert.match(html, /css\/themes\.css/, 'tema deve ser carregado');
 assert.match(html, /css\/animations\.css/, 'animações devem ser carregadas');
 assert.match(main, /window\.__myllerReady\s*=\s*true/, 'bootstrap deve sinalizar prontidão');
 assert.match(main, /toggleAttribute\('inert'/, 'overlays devem isolar o fundo com inert');
 assert.doesNotMatch(main, /image\s*:\s*["']{2}/, 'catálogo não deve voltar a usar imagens vazias');
-assert.equal((products.match(/id:\s*['"]/g) ?? []).length, 6, 'catálogo esperado deve ter seis produtos');
+assert.equal(
+  (products.match(/id:\s*['"]/g) ?? []).length,
+  6,
+  'catálogo esperado deve ter seis produtos',
+);
 assert.match(theme, /--night:\s*#111820/, 'paleta deve manter o detalhe azul-preto');
-assert.match(await readFile('css/tokens.css', 'utf8'), /--on-brand:\s*#FFFFFF/, 'texto sobre marca deve usar token');
+assert.match(
+  await readFile('css/tokens.css', 'utf8'),
+  /--on-brand:\s*#ffffff/i,
+  'texto sobre marca deve usar token',
+);
 assert.match(animations, /prefers-reduced-motion/, 'animações devem ter fallback');
-assert.equal((html.match(/"@type":"Product"/g) ?? []).length, 6, 'Schema deve listar seis produtos');
+assert.equal(
+  (html.match(/"@type"\s*:\s*"Product"/g) ?? []).length,
+  6,
+  'Schema deve listar seis produtos',
+);
 assert.doesNotMatch(html, /wa\.me\//, 'URLs do WhatsApp devem ficar centralizadas no JavaScript');
 assert.doesNotMatch(html, /href="#"/, 'HTML não deve conter links temporários sem destino');
-assert.doesNotMatch(main, /role="radiogroup"/, 'fieldset de tamanhos não deve duplicar a semântica de radio');
-assert.equal(store.get('quality-missing-storage', 'fallback'), 'fallback', 'storage deve ter fallback');
-assert.equal(store.set('quality-memory-only', { ok: true }), false, 'storage deve reportar indisponibilidade');
-assert.deepEqual(store.get('quality-memory-only', null), { ok: true }, 'storage deve manter fallback em memória');
+assert.doesNotMatch(
+  main,
+  /role="radiogroup"/,
+  'fieldset de tamanhos não deve duplicar a semântica de radio',
+);
+assert.equal(
+  store.get('quality-missing-storage', 'fallback'),
+  'fallback',
+  'storage deve ter fallback',
+);
+assert.equal(
+  store.set('quality-memory-only', { ok: true }),
+  false,
+  'storage deve reportar indisponibilidade',
+);
+assert.deepEqual(
+  store.get('quality-memory-only', null),
+  { ok: true },
+  'storage deve manter fallback em memória',
+);
 assert.match(waLink('Olá MYLLER'), /%C3%98|%C3%A1/, 'WhatsApp deve codificar a mensagem');
 
-const audit = spawnSync(process.execPath, ['scripts/audit-source.mjs', 'index.html'], { encoding: 'utf8' });
+const audit = spawnSync(process.execPath, ['scripts/audit-source.mjs', 'index.html'], {
+  encoding: 'utf8',
+});
 assert.equal(audit.status, 0, `preflight falhou:\n${audit.stdout}\n${audit.stderr}`);
 console.log('MYLLER quality tests: PASS');

@@ -6,23 +6,23 @@ Este plano transforma o documento original em módulos profundos, mantendo o com
 
 ## Mapa do monólito atual
 
-| Origem no `index.html` | Novo módulo | Interface mínima | Verificação |
-|---|---|---|---|
-| Linhas 41–208 | `css/tokens.css`, `css/base.css`, `css/components.css` | Tokens semânticos e classes BEM | Contraste, regressão visual |
-| Linhas 210–389 | `css/sections.css` | Layout de cada seção | 360/768/1024/1440 px |
-| Linhas 390–482 | `css/overlays.css`, `js/modules/overlays.js` | `open(layer)`, `close(layer)`, `closeAll()` | Escape, foco, inert, scroll lock |
-| Linhas 483–533 | `css/components.css`, `css/animations.css` | Estados visuais | Reduced motion, teclado |
-| Linhas 534–540 | `css/animations.css` | Media query/feature flag | Conteúdo visível sem JS |
-| Linhas 889–907 | `js/data/products.js` | Catálogo validado | IDs, preços, tamanhos, imagens |
-| Linhas 909–940 | `js/config.js`, `js/modules/storage.js` | Configuração e storage versionado | Quota, dados corrompidos |
-| Linhas 1015–1074 | `js/modules/navigation.js` | `initNavigation()` | Scrollspy, âncoras, histórico |
-| Linhas 1077–1169 | `js/modules/catalog.js`, `js/modules/filters.js` | `renderCatalog(state)` | Filtro, empty state, escape |
-| Linhas 1180–1264 | `js/modules/product-modal.js` | `openProduct(id)` | Tamanho, quantidade, foco |
-| Linhas 1266–1349 | `js/modules/cart.js` | `createCartStore()` | Persistência, total, WhatsApp |
-| Linhas 1350–1373 | `js/modules/newsletter.js` | `subscribe(email)` | Endpoint real, erro, consentimento |
-| Linhas 1375–1390 | `js/modules/reveal.js` | `observeReveals(root)` | Fallback, reduced motion |
-| Linhas 1391–1442 | `js/modules/topbar.js`, `js/modules/scroll-effects.js` | Efeitos opt-in | Pausa, rAF, performance |
-| Linhas 1444–1454 | `js/main.js` | `bootstrap()` | Failsafe, erro, prontidão |
+| Origem no `index.html` | Novo módulo                                            | Interface mínima                            | Verificação                        |
+| ---------------------- | ------------------------------------------------------ | ------------------------------------------- | ---------------------------------- |
+| Linhas 41–208          | `css/tokens.css`, `css/base.css`, `css/components.css` | Tokens semânticos e classes BEM             | Contraste, regressão visual        |
+| Linhas 210–389         | `css/sections.css`                                     | Layout de cada seção                        | 360/768/1024/1440 px               |
+| Linhas 390–482         | `css/overlays.css`, `js/modules/overlays.js`           | `open(layer)`, `close(layer)`, `closeAll()` | Escape, foco, inert, scroll lock   |
+| Linhas 483–533         | `css/components.css`, `css/animations.css`             | Estados visuais                             | Reduced motion, teclado            |
+| Linhas 534–540         | `css/animations.css`                                   | Media query/feature flag                    | Conteúdo visível sem JS            |
+| Linhas 889–907         | `js/data/products.js`                                  | Catálogo validado                           | IDs, preços, tamanhos, imagens     |
+| Linhas 909–940         | `js/config.js`, `js/modules/storage.js`                | Configuração e storage versionado           | Quota, dados corrompidos           |
+| Linhas 1015–1074       | `js/modules/navigation.js`                             | `initNavigation()`                          | Scrollspy, âncoras, histórico      |
+| Linhas 1077–1169       | `js/modules/catalog.js`, `js/modules/filters.js`       | `renderCatalog(state)`                      | Filtro, empty state, escape        |
+| Linhas 1180–1264       | `js/modules/product-modal.js`                          | `openProduct(id)`                           | Tamanho, quantidade, foco          |
+| Linhas 1266–1349       | `js/modules/cart.js`                                   | `createCartStore()`                         | Persistência, total, WhatsApp      |
+| Linhas 1350–1373       | `js/modules/newsletter.js`                             | `subscribe(email)`                          | Endpoint real, erro, consentimento |
+| Linhas 1375–1390       | `js/modules/reveal.js`                                 | `observeReveals(root)`                      | Fallback, reduced motion           |
+| Linhas 1391–1442       | `js/modules/topbar.js`, `js/modules/scroll-effects.js` | Efeitos opt-in                              | Pausa, rAF, performance            |
+| Linhas 1444–1454       | `js/main.js`                                           | `bootstrap()`                               | Failsafe, erro, prontidão          |
 
 ## Contratos de módulos
 
