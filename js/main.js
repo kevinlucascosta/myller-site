@@ -50,6 +50,13 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,t
 const layerStack = [];
 let lockCount = 0;
 let pendingFocusTimer = null;
+const backgroundNodes = $$('body > *:not(.layer):not(script)');
+
+function syncBackgroundInert() {
+  const active = layerStack[layerStack.length - 1] || null;
+  backgroundNodes.forEach((node) => node.toggleAttribute('inert', Boolean(active)));
+  $$('.layer').forEach((layer) => layer.toggleAttribute('inert', Boolean(active && layer !== active)));
+}
 
 function lockScroll() {
   if (lockCount++ === 0) {
@@ -71,6 +78,7 @@ function openLayer(layer, focusSel) {
   layer.classList.add('is-open');
   layer.setAttribute('aria-hidden', 'false');
   layerStack.push(layer);
+  syncBackgroundInert();
   lockScroll();
   syncExpanded();
   const target = (focusSel && $(focusSel, layer)) || $('[data-close]:not(.layer__scrim)', layer) || $(FOCUSABLE, layer);
@@ -88,6 +96,7 @@ function closeLayer(layer) {
   layer.setAttribute('aria-hidden', 'true');
   const i = layerStack.indexOf(layer);
   if (i > -1) layerStack.splice(i, 1);
+  syncBackgroundInert();
   unlockScroll();
   syncExpanded();
   const r = layer._returnFocus;

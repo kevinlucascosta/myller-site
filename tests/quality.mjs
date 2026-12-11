@@ -31,6 +31,7 @@ assert.match(html, /<script src="js\/main\.js"><\/script>/, 'main.js deve ser ca
 assert.match(html, /css\/themes\.css/, 'tema deve ser carregado');
 assert.match(html, /css\/animations\.css/, 'animações devem ser carregadas');
 assert.match(main, /window\.__myllerReady\s*=\s*true/, 'bootstrap deve sinalizar prontidão');
+assert.match(main, /toggleAttribute\('inert'/, 'overlays devem isolar o fundo com inert');
 assert.doesNotMatch(main, /image\s*:\s*["']{2}/, 'catálogo não deve voltar a usar imagens vazias');
 assert.equal((products.match(/id:\s*['"]/g) ?? []).length, 6, 'catálogo esperado deve ter seis produtos');
 assert.match(theme, /--night:\s*#111820/, 'paleta deve manter o detalhe azul-preto');
