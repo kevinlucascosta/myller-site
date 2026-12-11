@@ -17,6 +17,8 @@
   will-change: transform;
 }
 
+:root[data-theme='dark'] .reading-progress__bar { background: var(--accent-text, #a9d3f1); }
+
 .progressive-visual__word {
   opacity: .28;
   transition: opacity .28s var(--ease, ease);
