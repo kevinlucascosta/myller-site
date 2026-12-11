@@ -39,6 +39,7 @@
 - Adicionado controle de pausa/retomada acessível para as mensagens rotativas do topbar.
 - Adicionado `package.json`/lockfile e ajustadas as configurações para que Prettier, ESLint e Stylelint executem de forma reproduzível.
 - Corrigido o estado inicial de overlays para que camadas fechadas sejam `inert` e apenas a camada ativa aceite interação.
+- Adicionado `html-validate` como gate local complementar ao validador W3C.
 
 ### Documentação e baseline
 

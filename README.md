@@ -76,3 +76,5 @@ npm test
 npm run format:check
 npm run lint
 ```
+
+`npm run lint` inclui ESLint, Stylelint e uma validação HTML local. Essa última complementa, mas não substitui, o validador W3C oficial.
