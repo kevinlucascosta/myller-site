@@ -56,10 +56,10 @@ Executar em 360×844, 768×1024, 1024×768 e 1440×900:
 
 ## Gates automatizados
 
-- [ ] `node scripts/audit-source.mjs index.html` sem falhas;
-- [ ] Prettier sem diferenças;
-- [ ] ESLint sem erros;
-- [ ] Stylelint sem erros;
+- [x] `node scripts/audit-source.mjs index.html` sem falhas;
+- [x] Prettier sem diferenças;
+- [x] ESLint sem erros;
+- [x] Stylelint sem erros;
 - [ ] validador W3C sem erros;
 - [ ] Lighthouse mobile ≥ 90 em Performance, Acessibilidade, Boas Práticas e SEO;
 - [ ] console sem erros;
