@@ -14,6 +14,8 @@ for (const path of [
   'js/main.js',
   'js/modules/theme.js',
   'js/modules/scroll-effects.js',
+  'js/modules/storage.js',
+  'js/modules/whatsapp.js',
   'css/tokens.css',
   'css/base.css',
   'css/components.css',
@@ -30,6 +32,8 @@ assert.doesNotMatch(html, /<style\b/i, 'index.html deve carregar CSS externo');
 assert.match(html, /<script type="module" src="js\/main\.js"><\/script>/, 'main.js deve ser carregado como módulo');
 assert.match(main, /import\s+\{\s*CONFIG\s*\}\s+from\s+'\.\/config\.js'/, 'configuração deve ser importada');
 assert.match(main, /import\s+\{\s*FILTERS,\s*PRODUCTS\s*\}\s+from\s+'\.\/data\/products\.js'/, 'catálogo deve ser importado');
+assert.match(main, /import\s+\{\s*store\s*\}\s+from\s+'\.\/modules\/storage\.js'/, 'storage deve ser importado');
+assert.match(main, /import\s+\{\s*waLink\s*\}\s+from\s+'\.\/modules\/whatsapp\.js'/, 'WhatsApp deve ser importado');
 assert.match(main, /width="600" height="800" loading="lazy" decoding="async"/, 'imagens devem reservar proporção e decodificar de forma assíncrona');
 assert.match(main, /bar\.addEventListener\('mouseenter'/, 'topbar deve pausar ao receber interação');
 assert.match(main, /const popup = window\.open\(waLink\(message\)/, 'newsletter deve detectar bloqueio do WhatsApp');

@@ -1,5 +1,7 @@
 import { CONFIG } from './config.js';
 import { FILTERS, PRODUCTS } from './data/products.js';
+import { store } from './modules/storage.js';
+import { waLink } from './modules/whatsapp.js';
 
 /* =========================================================
    MYLLER — script
@@ -15,23 +17,9 @@ const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const BRL = n => new Intl.NumberFormat('pt-BR', { style:'currency', currency:'BRL' }).format(n);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const waLink = text => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text);
 const byId = id => PRODUCTS.find(p => p.id === id);
 const isReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const discountPct = p => (p.priceNormal && p.priceNormal > p.pricePix) ? Math.round((1 - p.pricePix / p.priceNormal) * 100) : 0;
-
-/* Storage seguro (try/catch + fallback em memória) */
-const memory = {};
-const store = {
-  get(key, fallback) {
-    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
-    catch (e) { return key in memory ? memory[key] : fallback; }
-  },
-  set(key, value) {
-    memory[key] = value;
-    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
-  }
-};
 
 /* Toast */
 let toastTimer;
