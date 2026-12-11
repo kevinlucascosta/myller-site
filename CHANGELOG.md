@@ -15,7 +15,7 @@
 - Adicionada profundidade 3D sutil no mapa do hero e na moldura “Sobre”.
 - Todos os efeitos são neutralizados por `prefers-reduced-motion`.
 
-Nota: a validação visual, Lighthouse e W3C continuam pendentes por dependerem de um ambiente de navegador com acesso HTTP local.
+Nota: o W3C Validator oficial foi aprovado sem erros ou avisos; a validação visual e Lighthouse continuam pendentes por dependerem de um ambiente de navegador com acesso HTTP local.
 
 ### Correções funcionais e SEO
 

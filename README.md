@@ -66,7 +66,7 @@ A entrega final deverá documentar lint, validação HTML, testes de comportamen
 
 ## Ferramentas de qualidade
 
-As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. Os gates de Lighthouse e W3C continuam pendentes de execução em um ambiente de QA com acesso ao navegador.
+As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. O W3C Validator oficial já foi executado sem erros ou avisos; Lighthouse e QA visual continuam pendentes de execução em um ambiente de navegador com acesso HTTP local.
 
 O teste estrutural sem dependências externas pode ser executado com:
 
