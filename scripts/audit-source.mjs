@@ -5,12 +5,24 @@ const file = resolve(process.argv[2] ?? 'index.html');
 const source = await readFile(file, 'utf8');
 const root = resolve(file, '..');
 let linkedTheme = '';
+let linkedMain = '';
+let linkedData = '';
 try {
   linkedTheme = await readFile(resolve(root, 'css/themes.css'), 'utf8');
 } catch {
   // The check below will report a missing theme implementation.
 }
-const scannedSource = `${source}\n${linkedTheme}`;
+try {
+  linkedMain = await readFile(resolve(root, 'js/main.js'), 'utf8');
+} catch {
+  // The check below will report a missing newsletter implementation.
+}
+try {
+  linkedData = await readFile(resolve(root, 'js/data/products.js'), 'utf8');
+} catch {
+  // The check below will report missing product data.
+}
+const scannedSource = `${source}\n${linkedTheme}\n${linkedMain}\n${linkedData}`;
 
 const checks = [
   {
@@ -20,7 +32,7 @@ const checks = [
   },
   {
     id: 'newsletter-endpoint',
-    pass: /fetch\s*\(/.test(source) || /action\s*=/.test(source) || /waLink\(message/.test(source),
+    pass: /fetch\s*\(/.test(scannedSource) || /action\s*=/.test(scannedSource) || /waLink\(message/.test(scannedSource),
     detail: 'newsletter possui destino HTTP configurado',
   },
   {
@@ -40,7 +52,7 @@ const checks = [
   },
   {
     id: 'real-product-images',
-    pass: !/image\s*:\s*["']{2}/.test(source),
+    pass: !/image\s*:\s*["']{2}/.test(scannedSource),
     detail: 'produtos possuem imagens não vazias',
   },
   {
