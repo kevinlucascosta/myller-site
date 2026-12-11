@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 
+const { store } = await import('../js/modules/storage.js');
+const { waLink } = await import('../js/modules/whatsapp.js');
+
 const html = await readFile('index.html', 'utf8');
 const main = await readFile('js/main.js', 'utf8');
 const products = await readFile('js/data/products.js', 'utf8');
@@ -50,6 +53,10 @@ assert.equal((html.match(/"@type":"Product"/g) ?? []).length, 6, 'Schema deve li
 assert.doesNotMatch(html, /wa\.me\//, 'URLs do WhatsApp devem ficar centralizadas no JavaScript');
 assert.doesNotMatch(html, /href="#"/, 'HTML não deve conter links temporários sem destino');
 assert.doesNotMatch(main, /role="radiogroup"/, 'fieldset de tamanhos não deve duplicar a semântica de radio');
+assert.equal(store.get('quality-missing-storage', 'fallback'), 'fallback', 'storage deve ter fallback');
+assert.equal(store.set('quality-memory-only', { ok: true }), false, 'storage deve reportar indisponibilidade');
+assert.deepEqual(store.get('quality-memory-only', null), { ok: true }, 'storage deve manter fallback em memória');
+assert.match(waLink('Olá MYLLER'), /%C3%98|%C3%A1/, 'WhatsApp deve codificar a mensagem');
 
 const audit = spawnSync(process.execPath, ['scripts/audit-source.mjs', 'index.html'], { encoding: 'utf8' });
 assert.equal(audit.status, 0, `preflight falhou:\n${audit.stdout}\n${audit.stderr}`);
