@@ -92,18 +92,18 @@
 .toggleWrapper {
   position: relative;
   display: inline-flex;
-  flex: 0 0 72px;
+  flex: 0 0 56px;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 44px;
+  width: 56px;
+  height: 34px;
 }
 .toggleWrapper .input {
   position: absolute;
   z-index: 2;
-  inset: 2px 0;
-  width: 72px;
-  height: 40px;
+  inset: 0;
+  width: 56px;
+  height: 34px;
   margin: 0;
   opacity: 0;
   cursor: pointer;
@@ -113,6 +113,8 @@
   display: block;
   width: 72px;
   height: 40px;
+  transform: scale(0.78);
+  transform-origin: center;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -154,7 +156,7 @@
   background: var(--gold);
   box-shadow: 0 2px 6px rgb(11 16 23 / 30%);
   transition:
-    transform 360ms var(--ease),
+    transform 160ms var(--ease),
     background-color 240ms var(--ease);
 }
 .toggleWrapper .crater {
@@ -422,10 +424,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s var(--ease);
+  transition: transform 0.32s var(--ease);
 }
 
-/* Cards (3D sutil) */
+/* Cards */
 .card-wrap {
   position: relative;
 }
@@ -442,8 +444,8 @@
     0 1px 2px rgba(11, 16, 23, 0.05),
     0 6px 12px rgba(11, 16, 23, 0.05),
     0 16px 32px rgba(40, 92, 128, 0.07);
-  transform: perspective(1000px) translateY(0) rotateX(0) rotateY(0);
-  transition: transform 0.7s var(--ease);
+  transform: none;
+  transition: none;
 }
 /* sombra maior em pseudo-elemento: anima só opacity */
 .card::before {
@@ -457,7 +459,7 @@
     0 2px 4px rgba(11, 16, 23, 0.06),
     0 14px 28px rgba(11, 16, 23, 0.1),
     0 34px 64px rgba(40, 92, 128, 0.2);
-  transition: opacity 0.7s var(--ease);
+  transition: opacity 0.22s var(--ease);
 }
 .card__media {
   position: relative;
@@ -466,6 +468,14 @@
   overflow: hidden;
   background: var(--blue-50);
   flex: none;
+}
+.productGrid .card__media,
+.colGrid .card__media {
+  touch-action: pan-y;
+}
+.card__media > img {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 .card__body {
   display: flex;
@@ -541,8 +551,7 @@
 
 @media (hover: hover) {
   .card:hover {
-    transform: perspective(1000px) translateY(-6px) rotateX(var(--rx, 1.2deg))
-      rotateY(var(--ry, -1.2deg));
+    transform: none;
   }
   .card:hover::before {
     opacity: 1;
@@ -553,7 +562,7 @@
 }
 /* Toque sem rotação: mantém o card estável enquanto a pessoa interage. */
 .card:active {
-  transform: translateY(-2px);
+  transform: none;
 }
 .card:active::before {
   opacity: 1;

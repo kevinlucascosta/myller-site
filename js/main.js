@@ -479,37 +479,6 @@ import { createOverlayController } from './modules/overlays.js';
     a.href = waLink(CONFIG.policyMsg);
   });
 
-  /* Inclinação 3D sutil (máx. 2,5°) nos cards — só com mouse */
-  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    let raf = 0;
-    document.addEventListener(
-      'pointermove',
-      (e) => {
-        if (isReduced() || raf) return;
-        const card = e.target.closest && e.target.closest('.card');
-        if (!card) return;
-        const x = e.clientX,
-          y = e.clientY;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          const r = card.getBoundingClientRect();
-          const px = ((x - r.left) / r.width - 0.5) * 2,
-            py = ((y - r.top) / r.height - 0.5) * 2;
-          card.style.setProperty('--ry', (px * 2.5).toFixed(2) + 'deg');
-          card.style.setProperty('--rx', (-py * 2.5).toFixed(2) + 'deg');
-        });
-      },
-      { passive: true },
-    );
-    document.addEventListener('pointerout', (e) => {
-      const card = e.target.closest && e.target.closest('.card');
-      if (card && !card.contains(e.relatedTarget)) {
-        card.style.removeProperty('--rx');
-        card.style.removeProperty('--ry');
-      }
-    });
-  }
-
   /* ---------- 13. INIT ---------- */
   buildFilters();
   renderDrop();

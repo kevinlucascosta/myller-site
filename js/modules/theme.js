@@ -45,11 +45,9 @@ function changeTheme(theme, toggle) {
   const version = ++themeChangeVersion;
   const currentTheme = document.documentElement.dataset.theme || systemTheme();
   const transitionApi = document.startViewTransition;
-
-  if (!transitionApi || prefersReducedMotion() || currentTheme === theme) {
-    applyTheme(theme, true);
-    return;
-  }
+  const next = theme === 'dark' ? 'claro' : 'escuro';
+  toggle.setAttribute('aria-label', `Ativar tema ${next}`);
+  toggle.setAttribute('title', `Ativar tema ${next}`);
 
   // A second click during the wipe should take effect immediately and avoid
   // queuing snapshots that could finish out of order.
@@ -59,9 +57,13 @@ function changeTheme(theme, toggle) {
     return;
   }
 
+  if (!transitionApi || prefersReducedMotion() || currentTheme === theme) {
+    applyTheme(theme, true);
+    return;
+  }
+
   const toggleLabel = toggle.closest('.toggleWrapper')?.querySelector('.toggle');
   const bounds = (toggleLabel || toggle).getBoundingClientRect();
-  const previousChecked = currentTheme === 'dark';
   document.documentElement.style.setProperty(
     '--theme-transition-x',
     `${bounds.left + bounds.width / 2}px`,
@@ -70,10 +72,6 @@ function changeTheme(theme, toggle) {
     '--theme-transition-y',
     `${bounds.top + bounds.height / 2}px`,
   );
-
-  // The input changes before its `change` listener runs. Restore its old state
-  // so the outgoing snapshot matches the currently visible theme.
-  toggle.checked = previousChecked;
 
   let transition;
   try {
