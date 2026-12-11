@@ -1,5 +1,7 @@
 # Plano de refatoração — MYLLER
 
+> Estado: o plano foi executado até a branch `feat/animacoes`. A separação de CSS, configuração/catalogo em ES modules, tema, animações, correções de acessibilidade e gates estruturais estão versionados. Os gates que dependem de navegador/serviços externos continuam pendentes conforme `QA_CHECKLIST.md`.
+
 Este plano transforma o documento original em módulos profundos, mantendo o comportamento público durante a migração. A regra é extrair primeiro, verificar depois, e só então corrigir o comportamento; assim cada mudança pode ser atribuída a um commit pequeno.
 
 ## Mapa do monólito atual

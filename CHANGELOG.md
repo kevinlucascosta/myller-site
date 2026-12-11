@@ -33,6 +33,7 @@
 - Removidos estilos inline fixos de ícones, título, rodapé e preço da sacola; permanecem apenas variáveis inline de animação.
 - Centralizadas as URLs de WhatsApp em `js/main.js` e adicionada uma região semântica ao rodapé.
 - Convertidos o bootstrap principal, a configuração e o catálogo para ES modules com imports explícitos.
+- Adicionadas dimensões reservadas e `decoding="async"` às imagens, redução de blur em telas pequenas e pausa do topbar ao passar o mouse ou receber foco.
 
 ### Documentação e baseline
 

@@ -1,5 +1,7 @@
 # Análise técnica — MYLLER
 
+> Nota de estado: este documento preserva a análise da Fase 1 sobre o baseline original. A implementação descrita abaixo já foi aplicada em commits posteriores; pendências de conteúdo e validações externas continuam rastreadas em `CONTENT_INPUTS.md` e `QA_CHECKLIST.md`.
+
 ## Escopo e evidência
 
 Esta análise foi feita sobre o HTML fornecido em `pasted-text-1.txt` (1.457 linhas), que ainda não está presente como arquivo no workspace. O documento contém um `<style>` com aproximadamente 600 linhas e um `<script>` principal com aproximadamente 500 linhas. As linhas abaixo referem-se ao arquivo-fonte fornecido.

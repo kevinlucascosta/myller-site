@@ -196,7 +196,7 @@ function priceHTML(p) {
   return `<div class="price"><span class="price__pix">${BRL(p.pricePix)}</span><span class="price__tag">no Pix</span></div>`;
 }
 function mediaHTML(p, i = 0, big = false) {
-  if (p.image) return `<img class="zoom" src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`;
+  if (p.image) return `<img class="zoom" src="${esc(p.image)}" alt="${esc(p.name)}" width="600" height="800" loading="lazy" decoding="async">`;
   return `<div class="zoom ph ph--${(i % 3) + 1}${big ? ' ph--lg' : ''}" role="img" aria-label="${esc(p.name)}">`
        + `<svg class="ico" aria-hidden="true"><use href="#i-hanger"/></svg><span class="ph__name">${esc(p.name)}</span></div>`;
 }
@@ -397,7 +397,7 @@ function addToCart(id, size, qty) {
   toast('Peça adicionada à sacola');
 }
 function thumbHTML(p) {
-  if (p.image) return `<img class="zoom" src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`;
+  if (p.image) return `<img class="zoom" src="${esc(p.image)}" alt="${esc(p.name)}" width="600" height="800" loading="lazy" decoding="async">`;
   return `<div class="ph ph--mini" role="img" aria-label="${esc(p.name)}"><svg class="ico" aria-hidden="true"><use href="#i-hanger"/></svg></div>`;
 }
 function renderCart() {
@@ -518,6 +518,14 @@ function observeReveals(root) {
   const spans = $$('span:not(.topbar__sep)', inner);
   let timer = null, idx = 0;
   function stop() { clearInterval(timer); timer = null; }
+  function start() {
+    stop();
+    timer = setInterval(() => {
+      spans[idx].classList.remove('is-on');
+      idx = (idx + 1) % spans.length;
+      spans[idx].classList.add('is-on');
+    }, 4000);
+  }
   function layout() {
     stop();
     inner.classList.remove('is-rotating', 'is-wrap');
@@ -527,13 +535,15 @@ function observeReveals(root) {
     if (inner.scrollWidth <= avail) return;               // cabe: mostra tudo
     if (isReduced()) { inner.classList.add('is-wrap'); return; }
     inner.classList.add('is-rotating');
-    timer = setInterval(() => {
-      spans[idx].classList.remove('is-on');
-      idx = (idx + 1) % spans.length;
-      spans[idx].classList.add('is-on');
-    }, 4000);
+    start();
   }
   layout();
+  const pause = () => stop();
+  const resume = () => { if (inner.classList.contains('is-rotating') && !isReduced()) start(); };
+  bar.addEventListener('mouseenter', pause);
+  bar.addEventListener('mouseleave', resume);
+  bar.addEventListener('focusin', pause);
+  bar.addEventListener('focusout', resume);
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 200); });
 })();
 
