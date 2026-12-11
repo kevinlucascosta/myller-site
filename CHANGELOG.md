@@ -2,19 +2,20 @@
 
 ## Não publicado
 
-### Tema escuro (em desenvolvimento)
+### Tema escuro
 
 - Adicionados tokens semânticos e variantes de superfície para o tema escuro.
 - Adicionado controle acessível de alternância, persistência de preferência e sincronização de `theme-color`.
 - Adicionado bootstrap no `<head>` para evitar flash inicial do tema claro.
-- A validação visual em navegador ainda depende de um ambiente que permita acesso HTTP local.
 
-### Animações (em desenvolvimento)
+### Animações
 
 - Adicionada barra de progresso de leitura com `requestAnimationFrame`.
 - Adicionado texto progressivo em trechos-chave, mantendo uma versão completa para leitores de tela.
 - Adicionada profundidade 3D sutil no mapa do hero e na moldura “Sobre”.
 - Todos os efeitos são neutralizados por `prefers-reduced-motion`.
+
+Nota: a validação visual, Lighthouse e W3C continuam pendentes por dependerem de um ambiente de navegador com acesso HTTP local.
 
 ### Correções funcionais e SEO
 
