@@ -107,7 +107,7 @@
   color: var(--on-brand);
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 24px rgba(39, 90, 133, 0.35);
+  box-shadow: 0 10px 24px rgba(40, 92, 128, 0.35);
   opacity: 0;
   visibility: hidden;
   transform: translateY(18px);

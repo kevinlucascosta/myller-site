@@ -36,7 +36,7 @@ const checks = [
       /fetch\s*\(/.test(scannedSource) ||
       /action\s*=/.test(scannedSource) ||
       /waLink\(message/.test(scannedSource),
-    detail: 'newsletter possui destino HTTP configurado',
+    detail: 'newsletter possui endpoint HTTP ou fallback explícito no WhatsApp',
   },
   {
     id: 'social-image',

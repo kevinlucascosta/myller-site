@@ -17,6 +17,7 @@
   color: var(--gold);
   border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
   border-radius: 999px;
+  min-height: 24px;
   padding: 2px 9px;
   font-size: 0.68rem;
   letter-spacing: 0.04em;
@@ -81,7 +82,7 @@
   background: rgba(255, 255, 255, 0.75);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border-bottom-color: rgba(39, 90, 133, 0.14);
+  border-bottom-color: rgba(40, 92, 128, 0.14);
 }
 .header__inner {
   display: flex;
@@ -221,7 +222,7 @@
 .blob--3 {
   width: 320px;
   height: 320px;
-  background: #9fbfdc;
+  background: var(--blue-200);
   opacity: 0.35;
   bottom: -140px;
   left: 38%;
@@ -300,7 +301,7 @@
 }
 .hero__map-inner {
   animation: float 6s ease-in-out infinite;
-  filter: drop-shadow(0 24px 36px rgba(39, 90, 133, 0.22));
+  filter: drop-shadow(0 24px 36px rgba(40, 92, 128, 0.22));
 }
 .map {
   width: 100%;
@@ -472,11 +473,15 @@
   }
 }
 @media (max-width: 699px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
   .grid .card {
     padding: 8px;
   }
   .grid .card__name {
-    font-size: 1.12rem;
+    font-size: 1.35rem;
   }
   .grid .card__add {
     padding: 0 8px;
@@ -542,14 +547,14 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 30% 18%, var(--white) 0%, transparent 50%),
-    linear-gradient(170deg, var(--blue-50), var(--blue-200) 70%, #9fbfdc);
+    linear-gradient(170deg, var(--blue-50), var(--blue-200) 70%, var(--blue-200));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
   color: var(--blue);
-  box-shadow: 0 30px 60px rgba(39, 90, 133, 0.18);
+  box-shadow: 0 30px 60px rgba(40, 92, 128, 0.18);
 }
 .about__frame .ico {
   width: 72px;
@@ -596,8 +601,8 @@
   padding: 28px 24px;
   text-align: center;
   box-shadow:
-    0 1px 2px rgba(31, 42, 54, 0.04),
-    0 12px 30px rgba(39, 90, 133, 0.08);
+    0 1px 2px rgba(11, 16, 23, 0.04),
+    0 12px 30px rgba(40, 92, 128, 0.08);
 }
 .perk__ico {
   width: 60px;
@@ -646,7 +651,7 @@
   border-radius: var(--r-lg);
   padding: 44px 24px;
   text-align: center;
-  box-shadow: 0 30px 60px rgba(39, 90, 133, 0.28);
+  box-shadow: 0 30px 60px rgba(40, 92, 128, 0.28);
 }
 .nl h2 {
   font-family: var(--serif);

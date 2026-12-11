@@ -114,23 +114,23 @@
 }
 :root[data-theme='dark'] .ph {
   background:
-    radial-gradient(circle at 30% 20%, #294258 0%, transparent 55%),
-    linear-gradient(160deg, var(--blue-50), #27445c);
+    radial-gradient(circle at 30% 20%, var(--surface-soft) 0%, transparent 55%),
+    linear-gradient(160deg, var(--blue-50), var(--surface-soft));
 }
 :root[data-theme='dark'] .ph--2 {
   background:
-    radial-gradient(circle at 70% 15%, #294258 0%, transparent 55%),
-    linear-gradient(200deg, var(--off), #27445c);
+    radial-gradient(circle at 70% 15%, var(--surface-soft) 0%, transparent 55%),
+    linear-gradient(200deg, var(--off), var(--surface-soft));
 }
 :root[data-theme='dark'] .ph--3 {
   background:
-    radial-gradient(circle at 40% 80%, #294258 0%, transparent 50%),
-    linear-gradient(140deg, var(--blue-50), #315670);
+    radial-gradient(circle at 40% 80%, var(--surface-soft) 0%, transparent 50%),
+    linear-gradient(140deg, var(--blue-50), var(--blue-200));
 }
 :root[data-theme='dark'] .about__frame {
   background:
-    radial-gradient(circle at 30% 18%, #294258 0%, transparent 50%),
-    linear-gradient(170deg, var(--blue-50), #27445c 70%, #315670);
+    radial-gradient(circle at 30% 18%, var(--surface-soft) 0%, transparent 50%),
+    linear-gradient(170deg, var(--blue-50), var(--surface-soft) 70%, var(--blue-200));
 }
 :root[data-theme='dark'] :focus-visible {
   outline-color: var(--accent-text);

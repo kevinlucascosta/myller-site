@@ -19,8 +19,8 @@
   --sans: 'Inter', system-ui, sans-serif;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --r-sm: 12px;
-  --r: 20px;
-  --r-lg: 28px;
+  --r-sm: 8px;
+  --r: 14px;
+  --r-lg: 18px;
   --pad: 20px;
 }

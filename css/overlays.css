@@ -13,7 +13,7 @@
 .layer__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(31, 42, 54, 0.5);
+  background: rgba(11, 16, 23, 0.5);
   opacity: 0;
   transition: opacity 0.6s var(--ease);
 }
@@ -31,7 +31,7 @@
   flex-direction: column;
   transform: translateX(100%);
   transition: transform 0.7s var(--ease);
-  box-shadow: -20px 0 60px rgba(31, 42, 54, 0.2);
+  box-shadow: -20px 0 60px rgba(11, 16, 23, 0.2);
 }
 .layer.is-open .panel {
   transform: none;
@@ -268,7 +268,7 @@
   overflow-y: auto;
   background: var(--white);
   border-radius: var(--r-lg);
-  box-shadow: 0 40px 90px rgba(31, 42, 54, 0.35);
+  box-shadow: 0 40px 90px rgba(11, 16, 23, 0.35);
   opacity: 0;
   transform: translateY(28px) scale(0.98);
   transition:
@@ -285,7 +285,7 @@
   right: 12px;
   z-index: 5;
   background: var(--white);
-  box-shadow: 0 4px 14px rgba(31, 42, 54, 0.15);
+  box-shadow: 0 4px 14px rgba(11, 16, 23, 0.15);
 }
 .qv__grid {
   display: grid;
@@ -431,7 +431,7 @@
   padding: 12px 22px;
   border-radius: 999px;
   font-size: 0.9rem;
-  box-shadow: 0 14px 34px rgba(31, 42, 54, 0.3);
+  box-shadow: 0 14px 34px rgba(11, 16, 23, 0.3);
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -14px);
