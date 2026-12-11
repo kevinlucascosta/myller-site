@@ -67,7 +67,7 @@ A entrega final deverá documentar lint, validação HTML, testes de comportamen
 
 ## Ferramentas de qualidade
 
-As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. O W3C Validator oficial já foi executado sem erros ou avisos. A execução local do Lighthouse mobile registrou 85 em Performance, 100 em Acessibilidade, 81 em Boas práticas e 100 em SEO; os scores de Performance/Boas práticas ainda precisam ser confirmados em HTTPS publicado, sem a interferência de extensões do ambiente.
+As configurações mínimas de Prettier, ESLint flat config, Stylelint e html-validate estão versionadas. O W3C Validator oficial já foi executado sem erros ou avisos. Uma execução Lighthouse mobile anterior registrou 85/100/81/100; em 2026-12-11, o Chrome Lighthouse local mediu Performance 75, Acessibilidade 100, Boas práticas 81 e SEO 100 (FCP 3.453 ms, LCP 3.679 ms, TBT 0 ms, CLS 0,17). O relatório local apontou cinco requisições inseguras por usar HTTP. Performance e Boas práticas ainda exigem repetição em HTTPS publicado; o score de Performance também fica abaixo da meta ≥90.
 
 O teste estrutural sem dependências externas pode ser executado com:
 
