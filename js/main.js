@@ -5,6 +5,7 @@ import { waLink } from './modules/whatsapp.js';
 import { createProductView } from './modules/product-view.js';
 import { createCart } from './modules/cart.js';
 import { initNewsletter } from './modules/newsletter.js';
+import { createCatalog } from './modules/catalog.js';
 
 /* =========================================================
    MYLLER — script
@@ -28,6 +29,7 @@ import { initNewsletter } from './modules/newsletter.js';
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const isReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const productView = createProductView({ formatCurrency: BRL, escape: esc });
+  const catalog = createCatalog({ products: PRODUCTS, filters: FILTERS });
 
   /* Toast */
   let toastTimer;
@@ -235,11 +237,11 @@ import { initNewsletter } from './modules/newsletter.js';
 
   /* ---------- 6. PRODUTOS ---------- */
   function renderDrop() {
-    const list = PRODUCTS.filter((p) => p.section === 'drop');
+    const list = catalog.list('drop');
     $('#dropTrack').innerHTML = list.map((p, i) => productView.card(p, i, 'drop')).join('');
   }
   function renderCollection() {
-    const list = PRODUCTS.filter((p) => p.section === 'colecao');
+    const list = catalog.list('colecao');
     $('#colGrid').innerHTML = list
       .map((p, i) => productView.card(p, i, i === 0 ? 'feature' : 'row'))
       .join('');
@@ -269,12 +271,11 @@ import { initNewsletter } from './modules/newsletter.js';
   }
 
   /* ---------- 7. FILTROS ---------- */
-  let currentFilter = 'Todos';
   let swapTimer;
   function buildFilters() {
     $('#filters').innerHTML = FILTERS.map(
       (f) =>
-        `<button type="button" class="pill" data-filter-btn="${esc(f)}" aria-pressed="${f === currentFilter}">${esc(f)}</button>`,
+        `<button type="button" class="pill" data-filter-btn="${esc(f)}" aria-pressed="${f === catalog.filter}">${esc(f)}</button>`,
     ).join('');
     $('#footerCats').innerHTML = FILTERS.slice(1)
       .map((f) => `<li><a href="#categorias" data-filter="${esc(f)}">${esc(f)}</a></li>`)
@@ -282,8 +283,8 @@ import { initNewsletter } from './modules/newsletter.js';
   }
   function renderGrid() {
     const grid = $('#productGrid');
-    const list =
-      currentFilter === 'Todos' ? PRODUCTS : PRODUCTS.filter((p) => p.category === currentFilter);
+    const list = catalog.visibleProducts();
+    const currentFilter = catalog.filter;
     if (!list.length) {
       const msg = `Olá! Gostaria de ser avisada quando chegarem novidades em ${currentFilter} na MYLLER.`;
       grid.innerHTML = `<div class="empty reveal"><svg class="ico" aria-hidden="true"><use href="#i-hanger"/></svg>
@@ -299,12 +300,12 @@ import { initNewsletter } from './modules/newsletter.js';
     observeReveals(grid);
   }
   function setFilter(cat) {
-    if (!FILTERS.includes(cat)) return;
-    const changed = cat !== currentFilter;
-    currentFilter = cat;
+    if (!catalog.filters.includes(cat)) return;
+    const changed = cat !== catalog.filter;
+    catalog.select(cat);
     const bar = $('#filters');
     $$('.pill', bar).forEach((b) => {
-      const on = b.dataset.filterBtn === cat;
+      const on = b.dataset.filterBtn === catalog.filter;
       b.setAttribute('aria-pressed', String(on));
       if (on)
         bar.scrollTo({

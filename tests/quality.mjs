@@ -6,6 +6,7 @@ const { store } = await import('../js/modules/storage.js');
 const { waLink } = await import('../js/modules/whatsapp.js');
 const { createCart } = await import('../js/modules/cart.js');
 const { initNewsletter } = await import('../js/modules/newsletter.js');
+const { createCatalog } = await import('../js/modules/catalog.js');
 
 const html = await readFile('index.html', 'utf8');
 const main = await readFile('js/main.js', 'utf8');
@@ -25,6 +26,7 @@ for (const path of [
   'js/modules/product-view.js',
   'js/modules/cart.js',
   'js/modules/newsletter.js',
+  'js/modules/catalog.js',
   'css/tokens.css',
   'css/base.css',
   'css/components.css',
@@ -188,6 +190,25 @@ assert.match(
   'newsletter deve confirmar resposta HTTP ok',
 );
 assert.match(newsletterText, /Cadastro confirmado/);
+
+const catalog = createCatalog({
+  products: [
+    { id: 'a', category: 'Vestidos', section: 'drop' },
+    { id: 'b', category: 'Blusas', section: 'colecao' },
+  ],
+  filters: ['Todos', 'Vestidos', 'Blusas'],
+});
+assert.equal(catalog.visibleProducts().length, 2, 'filtro inicial mostra todo catálogo');
+assert.equal(catalog.select('inexistente'), false, 'catálogo rejeita filtros desconhecidos');
+catalog.select('Vestidos');
+assert.deepEqual(
+  catalog.visibleProducts().map((product) => product.id),
+  ['a'],
+);
+assert.deepEqual(
+  catalog.list('colecao').map((product) => product.id),
+  ['b'],
+);
 
 const cartMemory = new Map();
 const cartStorage = {
