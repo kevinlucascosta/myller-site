@@ -7,6 +7,17 @@
 <meta name="description" content="MYLLER: moda feminina com peças escolhidas com carinho. Enviamos para todo o Brasil e o frete é mais barato para todo o Tocantins. Pague no Pix ou no cartão.">
 <meta name="theme-color" content="#275A85">
 
+<!-- Resolve the saved/system theme before first paint to avoid a light-theme flash. -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('myller_theme_v1');
+      var dark = saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.dataset.theme = 'dark';
+    } catch (err) {}
+  }());
+</script>
+
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MYLLER">
