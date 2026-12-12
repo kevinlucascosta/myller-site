@@ -18,6 +18,7 @@
     background-color 0.5s var(--ease),
     color 0.5s var(--ease),
     box-shadow 0.5s var(--ease);
+  translate: var(--magnetic-x, 0) var(--magnetic-y, 0);
   text-align: center;
 }
 .btn .ico {
@@ -65,6 +66,7 @@
     transform: translateY(-2px);
   }
 }
+
 .btn:active {
   transform: scale(0.98);
 }
@@ -430,6 +432,7 @@
 /* Cards */
 .card-wrap {
   position: relative;
+  perspective: 1100px;
 }
 .card {
   position: relative;
@@ -445,7 +448,16 @@
     0 6px 12px rgba(11, 16, 23, 0.05),
     0 16px 32px rgba(40, 92, 128, 0.07);
   transform: none;
-  transition: none;
+  transform-style: preserve-3d;
+  background-image: radial-gradient(
+    260px circle at var(--spotlight-x, -300px) var(--spotlight-y, -300px),
+    rgb(168 213 234 / 20%),
+    transparent 72%
+  );
+  transition:
+    transform var(--motion-card) var(--ease),
+    box-shadow var(--motion-card) var(--ease),
+    background-position var(--motion-card) var(--ease);
 }
 /* sombra maior em pseudo-elemento: anima só opacity */
 .card::before {
@@ -551,13 +563,14 @@
 
 @media (hover: hover) {
   .card:hover {
-    transform: none;
+    transform: perspective(900px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg))
+      translateY(calc(-1 * var(--motion-lift)));
   }
   .card:hover::before {
     opacity: 1;
   }
   .card:hover .zoom {
-    transform: scale(1.04);
+    transform: scale(1.055);
   }
 }
 /* Toque sem rotação: mantém o card estável enquanto a pessoa interage. */
@@ -624,5 +637,26 @@
     align-self: flex-start;
     margin-top: 12px;
     min-width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .icon-btn,
+  .float-btn,
+  .pill {
+    translate: none !important;
+  }
+
+  .btn--primary:hover,
+  .btn--ghost:hover,
+  .btn--light:hover,
+  .btn:active,
+  .icon-btn:hover,
+  .icon-btn:active,
+  .float-btn:hover,
+  .float-btn:active,
+  .pill:hover {
+    transform: none;
   }
 }

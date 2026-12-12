@@ -214,10 +214,37 @@
   transform-origin: center center;
 }
 
+/* A subtle orbit follows a fine pointer while preserving the native cursor. */
+.cursor-orbit {
+  position: fixed;
+  z-index: 700;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--blue);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--cursor-x, -40px), var(--cursor-y, -40px), 0) translate(-50%, -50%);
+  transition:
+    opacity var(--motion-interaction) var(--ease),
+    width var(--motion-interaction) var(--ease),
+    height var(--motion-interaction) var(--ease);
+}
+
+body.has-cursor-orbit .cursor-orbit {
+  opacity: 0.55;
+}
+
 @media (max-width: 700px), (hover: none) {
   .hero__map-inner,
-  .about__frame {
+  .about__frame,
+  .cursor-orbit {
     transform: none;
+  }
+  .cursor-orbit {
+    display: none;
   }
 }
 
@@ -232,6 +259,15 @@
   }
   .hero__map-inner,
   .about__frame {
+    transform: none;
+  }
+  .cursor-orbit {
+    display: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+  .card:hover .zoom {
     transform: none;
   }
 }

@@ -26,6 +26,11 @@
   --sans: 'Inter', system-ui, sans-serif;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-interaction: 240ms;
+  --motion-card: 320ms;
+  --motion-lift: 4px;
+  --motion-magnetic-range: 4px;
+  --motion-tilt-range: 1.6deg;
   --r-sm: 8px;
   --r: 14px;
   --r-lg: 18px;

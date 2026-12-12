@@ -7,6 +7,7 @@ import { createCart } from './modules/cart.js';
 import { initNewsletter } from './modules/newsletter.js';
 import { createCatalog } from './modules/catalog.js';
 import { createOverlayController } from './modules/overlays.js';
+import { initMotionEffects } from './modules/motion-effects.js';
 
 /* =========================================================
    MYLLER — script
@@ -488,6 +489,7 @@ import { createOverlayController } from './modules/overlays.js';
   initCarousel();
   initScrollspy();
   observeReveals(document);
+  initMotionEffects();
   onScroll();
   window.__myllerReady = true;
 })();
