@@ -278,7 +278,8 @@ h1 {
   background: #0b1017;
 }
 .link-card[data-kind='skytech'] .link-card__thumb img {
-  object-fit: contain;
+  object-fit: cover;
+  transform: scale(1.82);
 }
 .footer {
   display: grid;
