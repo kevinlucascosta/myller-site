@@ -274,7 +274,7 @@ h1 {
   line-height: 1.35;
 }
 .link-card[data-kind='skytech'] .link-card__thumb {
-  border-radius: 11px;
+  border-radius: 50%;
   background: #0b1017;
 }
 .link-card[data-kind='skytech'] .link-card__thumb img {
