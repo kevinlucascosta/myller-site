@@ -52,7 +52,7 @@ const CONFIG = Object.freeze({
       hint: 'Tecnologia que move o futuro',
       url: SKYTECH_URL,
       kind: 'skytech',
-      image: 'assets/img/skytech-logo-quadrada.png',
+      image: 'assets/img/skytech-logo-horizontal.png',
     },
   ],
 });
