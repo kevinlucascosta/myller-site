@@ -18,28 +18,30 @@
     "prisma:validate": "prisma validate",
     "prisma:migrate": "echo \"Bloqueado: migrations somente quando autorizado (Etapa 2+)\" && exit 1",
     "prisma:seed": "echo \"Bloqueado: seed somente quando autorizado (Etapa 5)\" && exit 1",
+    "admin:create": "tsx --env-file=.env src/scripts/create-admin.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.0.0",
     "@prisma/client": "^7.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^9.0.0",
-    "zod": "^4.6.7",
-    "@prisma/adapter-pg": "^7.0.0",
-    "pg": "^8.0.0"
+    "jose": "^6.2.2",
+    "pg": "^8.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.0.0",
     "@types/supertest": "^7.2.1",
     "prisma": "^7.0.0",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2",
-    "@types/pg": "^8.0.0"
+    "vitest": "^5.1.2"
   }
 }

@@ -4,6 +4,8 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler } from './middlewares/error-handler.js';
 import { notFoundHandler } from './middlewares/not-found.js';
+import { adminAuthRouter } from './routes/admin-auth.js';
+import { adminDashboardRouter } from './routes/admin-dashboard.js';
 import { healthRouter } from './routes/health.js';
 
 export const app = express();
@@ -16,7 +18,8 @@ app.use(
   cors({
     origin: env.corsOrigins,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    credentials: true,
   }),
 );
 app.use(express.json({ limit: '1mb' }));
@@ -32,6 +35,8 @@ app.get('/', (_req, res) => {
 });
 
 app.use('/api/v1', healthRouter);
+app.use('/api/v1/admin', adminAuthRouter);
+app.use('/api/v1/admin', adminDashboardRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

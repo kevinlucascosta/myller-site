@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard | MYLLER Admin</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/assets/brand/myller-mark-transparent.png" type="image/png" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div class="mobile-bar">
+      <p class="admin-brand">MYLLER</p>
+      <button class="menu-btn" id="mobile-menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    </div>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <p class="admin-brand">MYLLER</p>
+        <nav class="nav" aria-label="Menu administrativo">
+          <button class="nav-item active" data-view="overview" type="button">Visão geral</button>
+          <button class="nav-item" data-view="products" type="button" disabled>Produtos <span class="nav-badge">Em breve</span></button>
+          <button class="nav-item" data-view="orders" type="button" disabled>Pedidos <span class="nav-badge">Em breve</span></button>
+          <button class="nav-item" data-view="inventory" type="button" disabled>Estoque <span class="nav-badge">Em breve</span></button>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="sidebar-user">
+            <strong id="admin-name">Carregando...</strong>
+            <span id="admin-role">—</span>
+          </div>
+          <button class="nav-item" id="logout-btn" type="button">Sair</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title">Visão geral</h1>
+            <p id="page-subtitle">Painel administrativo da MYLLER.</p>
+          </div>
+          <div class="muted" id="admin-email"></div>
+        </header>
+
+        <div class="content">
+          <div id="global-notice" class="notice" style="display:none;"></div>
+
+          <section id="view-overview">
+            <div class="cards" id="summary-cards">
+              <article class="card"><div class="card-label">Total de produtos</div><div class="card-value" id="metric-total-products">—</div></article>
+              <article class="card"><div class="card-label">Produtos ativos</div><div class="card-value" id="metric-active-products">—</div></article>
+              <article class="card"><div class="card-label">Total de pedidos</div><div class="card-value" id="metric-total-orders">—</div></article>
+              <article class="card"><div class="card-label">Aguardando pagamento</div><div class="card-value" id="metric-pending-payment">—</div></article>
+              <article class="card"><div class="card-label">Receita (pedidos pagos)</div><div class="card-value" id="metric-paid-revenue">—</div><div class="card-meta">Soma de pedidos pagos (sem duplicar pagamentos)</div></article>
+              <article class="card"><div class="card-label">Pedidos recentes (7 dias)</div><div class="card-value" id="metric-recent-count">—</div></article>
+            </div>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Pedidos recentes</h2>
+                <span class="muted" id="orders-meta"></span>
+              </div>
+              <div id="orders-loading" class="loading-state">Carregando pedidos...</div>
+              <div id="orders-empty" class="empty-state" style="display:none;">Nenhum pedido encontrado.</div>
+              <div class="table-wrap" id="orders-table-wrap" style="display:none;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Código</th>
+                      <th>Data</th>
+                      <th>Canal</th>
+                      <th>Status</th>
+                      <th>Pagamento</th>
+                      <th>Itens</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section id="view-future" style="display:none;">
+            <div class="panel">
+              <div class="panel-head"><h2 id="future-title">Módulo</h2></div>
+              <div class="empty-state">Este módulo estará disponível em uma etapa futura. Nenhuma ação operacional foi habilitada nesta versão.</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/admin/dashboard.js"></script>
+  </body>
+</html>
