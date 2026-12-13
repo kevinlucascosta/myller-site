@@ -1,7 +1,7 @@
 type FinancePayment = {
   id: string;
   orderId: string;
-  status: 'PAID' | 'REFUNDED';
+  status: 'PAID' | 'REFUNDED' | 'PENDING' | 'FAILED' | 'CANCELED' | 'EXPIRED';
   amountCents: number;
   providerFeeCents: number | null;
   paidAt: Date | null;
@@ -9,6 +9,7 @@ type FinancePayment = {
   updatedAt: Date;
   order: {
     id: string;
+    status: string;
     subtotalCents: number;
     discountCents: number;
     shippingCents: number | null;
@@ -65,12 +66,20 @@ function allocateDiscountCents(items: FinancePayment['order']['items'], discount
   const lineGross = items.reduce((total, item) => total + item.lineTotalCents, 0);
   if (lineGross <= 0 || discountCents <= 0) return items.map(() => 0);
   const discount = Math.min(discountCents, lineGross);
+  const grossBigInt = BigInt(lineGross);
+  const discountBigInt = BigInt(discount);
   const shares = items.map((item, index) => {
-    const exact = discount * item.lineTotalCents / lineGross;
-    return { index, cents: Math.floor(exact), remainder: exact - Math.floor(exact) };
+    const numerator = discountBigInt * BigInt(item.lineTotalCents);
+    return {
+      index,
+      cents: Number(numerator / grossBigInt),
+      remainder: numerator % grossBigInt,
+    };
   });
   let undistributed = discount - shares.reduce((total, share) => total + share.cents, 0);
-  for (const share of [...shares].sort((a, b) => b.remainder - a.remainder || a.index - b.index)) {
+  for (const share of [...shares].sort((a, b) =>
+    a.remainder === b.remainder ? a.index - b.index : a.remainder > b.remainder ? -1 : 1,
+  )) {
     if (undistributed <= 0) break;
     share.cents++;
     undistributed--;
@@ -78,7 +87,11 @@ function allocateDiscountCents(items: FinancePayment['order']['items'], discount
   return shares.sort((a, b) => a.index - b.index).map((share) => share.cents);
 }
 
-export function aggregateFinance(payments: FinancePayment[], expenses: FinanceExpense[]) {
+export function aggregateFinance(
+  payments: FinancePayment[],
+  expenses: FinanceExpense[],
+  period?: { from: Date; to: Date },
+) {
   // Only one terminal payment contributes per order, preventing retry attempts from
   // multiplying the order in sales totals. Query order is newest first.
   const terminalByOrder = new Map<string, FinancePayment>();
@@ -86,15 +99,42 @@ export function aggregateFinance(payments: FinancePayment[], expenses: FinanceEx
     if (!terminalByOrder.has(payment.orderId)) terminalByOrder.set(payment.orderId, payment);
   }
   const terminal = [...terminalByOrder.values()];
-  const paid = terminal.filter((payment) => payment.status === 'PAID');
-  const refunded = terminal.filter((payment) => payment.status === 'REFUNDED');
+  const inPeriod = (date: Date | null) =>
+    !!date && (!period || (date >= period.from && date < period.to));
+  // Payment rows are mutable current-state records. Use their event timestamps
+  // independently so a later refund cannot erase the original receipt date.
+  const received = terminal.filter(
+    (payment) =>
+      (payment.status === 'PAID' || payment.status === 'REFUNDED') &&
+      inPeriod(payment.paidAt),
+  );
+  // A canceled order with an unreversed PAID payment is not sales revenue.
+  // Keep the real receipt visible separately. A REFUNDED payment still retains
+  // its original receipt event even when the order's current status is CANCELED.
+  const canceledPaid = received.filter(
+    (payment) => payment.status === 'PAID' && payment.order.status === 'CANCELED',
+  );
+  const paid = received.filter(
+    (payment) => payment.status === 'REFUNDED' || payment.order.status !== 'CANCELED',
+  );
+  const refunded = terminal.filter((payment) => payment.status === 'REFUNDED' && inPeriod(payment.refundedAt));
+  // Refunds persisted without a timestamp cannot be placed in a period. They
+  // are never backdated; the receipt period is flagged as unreconciled instead
+  // so profit is not reported as final for an order that was later reversed.
+  const unreconciledRefunds = terminal.filter(
+    (payment) => payment.status === 'REFUNDED' && payment.refundedAt == null && inPeriod(payment.paidAt),
+  );
   const products = new Map<string, RankingRow>();
   const collections = new Map<string, RankingRow>();
 
   let productSalesGrossCents = 0;
   let shippingCollectedCents = 0;
   let discountsCents = 0;
-  let collectedCents = 0;
+  const collectedCents = received.reduce((total, payment) => total + payment.amountCents, 0);
+  const canceledCollectedCents = canceledPaid.reduce(
+    (total, payment) => total + payment.amountCents,
+    0,
+  );
   let knownCostOfGoodsCents = 0;
   let unknownCostLines = 0;
   let unitsSold = 0;
@@ -105,7 +145,6 @@ export function aggregateFinance(payments: FinancePayment[], expenses: FinanceEx
     productSalesGrossCents += order.subtotalCents;
     shippingCollectedCents += order.shippingCents ?? 0;
     discountsCents += order.discountCents;
-    collectedCents += payment.amountCents;
     const date = new Date(payment.paidAt!).toISOString().slice(0, 10);
     const day = daily.get(date) ?? { date, revenueCents: 0, orders: 0 };
     day.revenueCents += payment.amountCents;
@@ -128,9 +167,14 @@ export function aggregateFinance(payments: FinancePayment[], expenses: FinanceEx
 
   const grossBillingCents = productSalesGrossCents + shippingCollectedCents;
   const recordedExpensesCents = expenses.reduce((total, expense) => total + expense.amountCents, 0);
-  const recordedProviderFeesCents = terminal.reduce((total, payment) => total + (payment.providerFeeCents ?? 0), 0);
-  const unknownFeePayments = terminal.filter((payment) => payment.providerFeeCents == null).length;
-  const grossProfitCents = unknownCostLines ? null : productRevenueNetCents - knownCostOfGoodsCents;
+  const recordedProviderFeesCents = received.reduce((total, payment) => total + (payment.providerFeeCents ?? 0), 0);
+  const unknownFeePayments = received.filter((payment) => payment.providerFeeCents == null).length;
+  // Refunds are reported separately. Without return/restock and refunded-line
+  // allocation data, neither gross nor net profit is safely attributable.
+  const grossProfitCents =
+    unknownCostLines || refunded.length > 0 || unreconciledRefunds.length > 0
+      ? null
+      : productRevenueNetCents - knownCostOfGoodsCents;
   const netProfitCents = grossProfitCents == null || unknownFeePayments
     ? null
     : grossProfitCents - recordedProviderFeesCents - recordedExpensesCents;
@@ -142,8 +186,12 @@ export function aggregateFinance(payments: FinancePayment[], expenses: FinanceEx
     summary: {
       grossBillingCents,
       paidOrderCount: paid.length,
+      canceledPaidOrderCount: canceledPaid.length,
+      canceledCollectedCents,
+      receivedOrderCount: received.length,
       refundedOrderCount: refunded.length,
       refundedCents: refunded.reduce((total, payment) => total + payment.amountCents, 0),
+      unreconciledRefundCount: unreconciledRefunds.length,
       unitsSold,
       productSalesGrossCents,
       shippingCollectedCents,
