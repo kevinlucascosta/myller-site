@@ -1,0 +1,39 @@
+import cors from 'cors';
+import express from 'express';
+import helmet from 'helmet';
+import { env } from './config/env.js';
+import { errorHandler } from './middlewares/error-handler.js';
+import { notFoundHandler } from './middlewares/not-found.js';
+import { healthRouter } from './routes/health.js';
+
+export const app = express();
+
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+
+app.use(helmet());
+app.use(
+  cors({
+    origin: env.corsOrigins,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  }),
+);
+app.use(express.json({ limit: '1mb' }));
+
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    data: {
+      service: 'myller-backend',
+      message: 'MYLLER API is running. Use /api/v1/health for health checks.',
+    },
+  });
+});
+
+app.use('/api/v1', healthRouter);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+export default app;
